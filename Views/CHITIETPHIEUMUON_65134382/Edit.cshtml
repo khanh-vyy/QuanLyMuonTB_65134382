@@ -1,0 +1,202 @@
+﻿@model QuanLyMuonTB_65134382.Models.CHITIETPHIEUMUON
+
+@{
+    ViewBag.Title = "Cập nhật thông tin trả máy";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134382.cshtml";
+}
+
+<div class="container-fluid px-4 py-4 animate-fade-in">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb bg-white shadow-sm px-4 py-3 rounded-pill border-0">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")" class="text-decoration-none text-muted transition-all hover-blue"><i class="bi bi-house-door-fill me-1"></i> Trang chủ</a></li>
+            <li class="breadcrumb-item"><a href="@Url.Action("Index")" class="text-decoration-none text-muted transition-all hover-blue">Danh sách chi tiết</a></li>
+            <li class="breadcrumb-item active fw-bold text-primary" aria-current="page">Cập nhật trả máy</li>
+        </ol>
+    </nav>
+
+    <div class="card shadow-premium border-0 rounded-5 overflow-hidden bg-white">
+        <div class="card-header bg-white py-4 px-4 border-bottom border-light">
+            <h5 class="mb-0 fw-bold text-dark d-flex align-items-center">
+                <span class="blue-decorator me-3 shadow-blue"></span>
+                CẬP NHẬT CHI TIẾT PHIẾU MƯỢN
+            </h5>
+        </div>
+
+        <div class="card-body p-4 p-lg-5">
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true, "", new { @class = "alert alert-danger rounded-4 shadow-sm border-0 mb-4" })
+
+                @Html.HiddenFor(model => model.MAPM)
+                @Html.HiddenFor(model => model.MATB)
+
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="form-section-label mb-4">
+                            <i class="bi bi-lock-fill me-2 text-muted"></i>Thông tin phiếu mượn
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="modern-label mb-2">Mã phiếu mượn</label>
+                            <div class="input-group-modern shadow-sm opacity-75">
+                                <span class="input-icon"><i class="bi bi-hash text-primary"></i></span>
+                                <input type="text" class="modern-input-small bg-light" value="@Model.MAPM" readonly />
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="modern-label mb-2">Mã thiết bị</label>
+                            <div class="input-group-modern shadow-sm opacity-75">
+                                <span class="input-icon"><i class="bi bi-pc-display text-primary"></i></span>
+                                <input type="text" class="modern-input-small bg-light" value="@Model.MATB" readonly />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="form-section-label mb-4">
+                            <i class="bi bi-pencil-fill me-2 text-primary"></i>Xác nhận trả máy
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="modern-label mb-2">Ngày trả thực tế</label>
+                            <div class="input-group-modern shadow-sm">
+                                <span class="input-icon"><i class="bi bi-calendar-check-fill text-primary"></i></span>
+                                @Html.EditorFor(model => model.NGAYTRA, new { htmlAttributes = new { @class = "modern-input-small", type = "date" } })
+                            </div>
+                            @Html.ValidationMessageFor(model => model.NGAYTRA, "", new { @class = "text-danger small ms-2" })
+                        </div>
+
+                        <div class="info-alert-box bg-blue-soft border-0 rounded-4 p-4 mt-2">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-shield-fill-check text-primary fs-3 me-3"></i>
+                                <div class="small text-dark fw-medium">
+                                    <strong>Ghi chú:</strong> Hành động này sẽ cập nhật ngày hoàn trả thiết bị vào hệ thống. Vui lòng kiểm tra tình trạng máy trước khi lưu.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-4 border-top border-light d-flex gap-3 justify-content-end">
+                    <a href="@Url.Action("Index")" class="btn btn-light rounded-pill px-4 py-2 fw-bold text-secondary transition-all hover-lift">
+                        <i class="bi bi-arrow-left me-2"></i>HUỶ BỎ
+                    </a>
+                    <button type="submit" class="btn btn-blue-modern px-5 rounded-pill py-2 fw-bold shadow-lg transition-all hover-lift">
+                        <i class="bi bi-save2-fill me-2"></i>LƯU CẬP NHẬT
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+   
+    .blue-decorator {
+        width: 6px;
+        height: 24px;
+        background: #0061f2;
+        border-radius: 10px;
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    .shadow-blue {
+        box-shadow: 0 0 10px rgba(0, 97, 242, 0.3);
+    }
+
+    .shadow-premium {
+        box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    }
+
+    .rounded-5 {
+        border-radius: 1.5rem !important;
+    }
+
+    .form-section-label {
+        font-size: 0.85rem;
+        font-weight: 800;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.05rem;
+    }
+
+    .modern-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #1e293b;
+        text-transform: uppercase;
+    }
+
+    .input-group-modern {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .input-icon {
+        position: absolute;
+        left: 18px;
+        z-index: 5;
+        font-size: 1.1rem;
+    }
+
+    .modern-input-small {
+        width: 100%;
+        padding: 12px 20px 12px 50px;
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.2s;
+    }
+
+        .modern-input-small:focus {
+            border-color: #0061f2;
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(0, 97, 242, 0.1);
+            outline: none;
+        }
+
+    .bg-blue-soft {
+        background-color: #e0ebff;
+    }
+
+    .btn-blue-modern {
+        background: linear-gradient(135deg, #0061f2 0%, #004db5 100%);
+        color: white;
+        border: none;
+    }
+
+        .btn-blue-modern:hover {
+            color: white;
+            filter: brightness(1.1);
+        }
+
+    .hover-lift:hover {
+        transform: translateY(-3px);
+    }
+
+    .transition-all {
+        transition: all 0.3s ease;
+    }
+
+    .animate-fade-in {
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>

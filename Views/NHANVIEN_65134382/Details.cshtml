@@ -1,0 +1,322 @@
+﻿@model QuanLyMuonTB_65134382.Models.NHANVIEN
+@{
+    ViewBag.Title = "Hồ sơ nhân viên";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134382.cshtml";
+
+    string userRole = Session["UserRole"]?.ToString();
+
+    string manv = Model.MANV?.Trim() ?? "";
+    string tennv = Model.TENNV ?? "Nhân viên";
+    string hinhanh = string.IsNullOrEmpty(Model.HINHANH) ? "no_avatar.jpg" : Model.HINHANH;
+    string imagePath = Url.Content("~/Images/" + hinhanh) + "?t=" + DateTime.Now.Ticks;
+}
+
+@section naviheader{
+    <div class="header-divider"></div>
+    <div class="container-fluid">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mt-2">
+                @if (userRole == "1") 
+                {
+                    <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")" class="text-decoration-none">Trang chủ</a></li>
+                    <li class="breadcrumb-item"><a href="@Url.Action("Index", "NHANVIEN_65134382")" class="text-decoration-none">Nhân viên</a></li>
+                }
+                else 
+                {
+                    <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")" class="text-decoration-none">Trang chủ</a></li>
+                }
+                <li class="breadcrumb-item active" aria-current="page">Chi tiết hồ sơ</li>
+            </ol>
+        </nav>
+    </div>
+}
+
+<div class="container-fluid px-4 py-4 animate-fade-in">
+    <div class="row g-4">
+        <div class="col-lg-4 col-xl-3">
+            <div class="card border-0 shadow-premium rounded-5 overflow-hidden h-100 bg-white">
+                <div class="profile-accent-bg bg-blue-modern-gradient"></div>
+                <div class="card-body pt-0 text-center">
+                    <div class="avatar-container">
+                        <img src="@imagePath"
+                             class="rounded-circle border border-4 border-white shadow-premium"
+                             style="width: 140px; height: 140px; object-fit: cover;"
+                             onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=@(Server.UrlEncode(tennv))&size=160&background=f1f5f9&color=0061f2&bold=true';" />
+                    </div>
+                    <h5 class="fw-bold text-dark mt-3 mb-1">@tennv.ToUpper()</h5>
+                    <p class="text-muted small mb-4 font-primary">NHÂN VIÊN HỆ THỐNG</p>
+
+                    <div class="badge-status mb-4">
+                        <span class="badge rounded-pill bg-success-soft text-success px-3 py-2 border border-success-light">
+                            <i class="bi bi-patch-check-fill me-1"></i> Đang hoạt động
+                        </span>
+                    </div>
+
+                    <div class="system-id-box p-3 rounded-4 bg-light text-start mt-4 border border-light">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="icon-square bg-white shadow-sm rounded-3 text-primary me-3">
+                                <i class="bi bi-fingerprint"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted d-block modern-label">Mã định danh</small>
+                                <span class="fw-bold text-dark">@manv</span>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="icon-square bg-white shadow-sm rounded-3 text-success me-3">
+                                <i class="bi bi-shield-lock"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted d-block modern-label">Tên đăng nhập</small>
+                                <span class="fw-bold text-dark">@manv</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* Cột phải: Detailed Information *@
+        <div class="col-lg-8 col-xl-9">
+            <div class="card border-0 shadow-premium rounded-5 h-100 bg-white">
+                <div class="card-header bg-transparent border-bottom-0 p-4">
+                    <h5 class="fw-bold text-dark mb-0 d-flex align-items-center letter-spacing-1">
+                        <span class="blue-decorator me-2"></span>
+                        THÔNG TIN CHI TIẾT
+                    </h5>
+                </div>
+
+                <div class="card-body px-lg-5 py-4">
+                    <div class="row g-5">
+                        <div class="col-md-6">
+                            <div class="info-field mb-4">
+                                <label class="modern-label text-muted mb-2">Giới tính</label>
+                                <div class="d-flex align-items-center">
+                                    <div class="icon-box-small me-2 @(Model.GIOITINH == "Nam" ? "text-primary" : "text-danger")">
+                                        <i class="bi bi-gender-@(Model.GIOITINH == "Nam" ? "male" : "female")"></i>
+                                    </div>
+                                    <span class="fw-bold text-dark fs-5">@(Model.GIOITINH ?? "Chưa cập nhật")</span>
+                                </div>
+                            </div>
+
+                            <div class="info-field mb-4">
+                                <label class="modern-label text-muted mb-2">Ngày sinh</label>
+                                <div class="d-flex align-items-center text-dark fw-bold fs-5">
+                                    <i class="bi bi-calendar-date me-2 text-primary opacity-75"></i>
+                                    @(Model.NGAYSINH.HasValue ? Model.NGAYSINH.Value.ToString("dd / MM / yyyy") : "---")
+                                </div>
+                            </div>
+
+                            <div class="info-field">
+                                <label class="modern-label text-muted mb-2">Địa chỉ thường trú</label>
+                                <div class="text-dark fw-bold lh-base">
+                                    <i class="bi bi-geo-alt me-2 text-primary opacity-75"></i>
+                                    @(string.IsNullOrEmpty(Model.DIACHI) ? "Chưa cập nhật thông tin cư trú" : Model.DIACHI)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 border-start-md">
+                            <div class="info-field mb-4 ps-md-4">
+                                <label class="modern-label text-muted mb-2">Số điện thoại liên hệ</label>
+                                <div class="d-flex align-items-center">
+                                    <div class="btn-action-circle bg-primary text-white me-3 shadow-sm">
+                                        <i class="bi bi-telephone"></i>
+                                    </div>
+                                    <span class="fs-4 fw-bold text-dark letter-spacing-1">@(string.IsNullOrEmpty(Model.SDT) ? "---" : Model.SDT)</span>
+                                </div>
+                            </div>
+
+                            <div class="info-field ps-md-4">
+                                <label class="modern-label text-muted mb-2">Hòm thư điện tử (Email)</label>
+                                <div class="d-flex align-items-center">
+                                    <div class="btn-action-circle bg-info text-white me-3 shadow-sm">
+                                        <i class="bi bi-envelope"></i>
+                                    </div>
+                                    <a href="mailto:@Model.EMAIL" class="text-decoration-none fw-bold text-dark fs-5">
+                                        @(string.IsNullOrEmpty(Model.EMAIL) ? "Chưa cập nhật" : Model.EMAIL)
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-top">
+                        <div class="alert alert-secondary border-0 bg-light rounded-4 d-flex align-items-start p-4">
+                            <i class="bi bi-shield-lock-fill fs-4 text-primary me-3 mt-1"></i>
+                            <div>
+                                <h6 class="fw-bold mb-1">Chính sách bảo mật dữ liệu</h6>
+                                <p class="small text-muted mb-0">Hồ sơ này chứa thông tin cá nhân quan trọng. Mọi hành vi thay đổi dữ liệu đều được lưu lại lịch sử bởi hệ thống Quản lý Thiết bị.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer bg-white border-0 px-lg-5 py-5 mt-auto">
+                    <div class="d-flex justify-content-center gap-4 align-items-center">
+
+                        @if (userRole == "1") 
+                        {
+                            <a href="@Url.Action("Index")" class="btn btn-white-modern btn-lg px-5 rounded-pill shadow-sm text-secondary fw-bold transition-all hover-lift border">
+                                <i class="bi bi-arrow-left me-2"></i> QUAY LẠI DANH SÁCH
+                            </a>
+
+                            <a href="@Url.Action("Update", new { id = manv })" class="btn btn-blue-modern btn-lg px-5 rounded-pill shadow-lg transition-all hover-lift fw-bold">
+                                <i class="bi bi-pencil-square me-2"></i> CHỈNH SỬA HỒ SƠ
+                            </a>
+                        }
+                        else 
+                        {
+                            <a href="@Url.Action("Index", "Home")" class="btn btn-white-modern btn-lg px-5 rounded-pill shadow-sm text-secondary fw-bold transition-all hover-lift border">
+                                <i class="bi bi-house-door-fill me-2"></i> QUAY LẠI TRANG CHỦ
+                            </a>
+
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+   
+    @@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+    body {
+        background-color: #f0f2f5;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .rounded-5 {
+        border-radius: 1.5rem !important;
+    }
+
+    .shadow-premium {
+        box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+    }
+
+    .letter-spacing-1 {
+        letter-spacing: 0.05rem;
+    }
+
+    .blue-decorator {
+        width: 6px;
+        height: 24px;
+        background: #0061f2;
+        border-radius: 4px;
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    
+    .bg-blue-modern-gradient {
+        background: linear-gradient(135deg, #0061f2 0%, #004db5 100%);
+    }
+
+    .profile-accent-bg {
+        height: 100px;
+        width: 100%;
+    }
+
+    .avatar-container {
+        margin-top: -70px;
+    }
+
+    .bg-success-soft {
+        background-color: #e6fcf5;
+    }
+
+    .border-success-light {
+        border-color: #c3fae8 !important;
+    }
+
+    .modern-label {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        font-weight: 800;
+        color: #94a3b8;
+        letter-spacing: 0.05rem;
+    }
+
+    .icon-square {
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    
+    .btn-lg {
+        padding: 14px 45px !important;
+        font-size: 1.1rem !important;
+        letter-spacing: 0.5px;
+    }
+
+    .btn-blue-modern {
+        background: #0061f2;
+        color: white;
+        border: none;
+    }
+
+        .btn-blue-modern:hover {
+            background: #004db5;
+            color: white;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0, 97, 242, 0.3) !important;
+        }
+
+    .btn-white-modern {
+        background-color: #f8fafc;
+        border: 1.5px solid #e2e8f0;
+        color: #64748b;
+    }
+
+        .btn-white-modern:hover {
+            background-color: #ffffff;
+            border-color: #0061f2;
+            color: #0061f2;
+            transform: translateY(-4px);
+        }
+
+    .btn-action-circle {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .hover-lift:hover {
+        transform: translateY(-4px);
+    }
+
+    .transition-all {
+        transition: all 0.3s ease;
+    }
+
+    @@media (min-width: 768px) {
+        .border-start-md {
+            border-left: 1px solid #f1f3f5 !important;
+        }
+    }
+
+    .animate-fade-in {
+        animation: fadeIn 0.6s ease-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>

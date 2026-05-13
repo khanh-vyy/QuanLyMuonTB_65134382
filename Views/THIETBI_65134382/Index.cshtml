@@ -1,0 +1,319 @@
+﻿@using PagedList.Mvc;
+@model PagedList.IPagedList<QuanLyMuonTB_65134382.Models.THIETBI>
+
+@{
+    ViewBag.Title = "Tra cứu thiết bị";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134382.cshtml";
+    string userRole = Session["UserRole"]?.ToString();
+}
+
+<div class="container-fluid px-4 py-3 animate-fade-in">
+    <div id="alert-container">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show rounded-4 shadow-sm border-0 mb-4 animate-fade-in">
+                <div class="d-flex align-items-center">
+                    <div class="alert-icon-circle bg-success text-white me-3"><i class="bi bi-check-lg"></i></div>
+                    <div>
+                        <h6 class="mb-0 fw-bold">Thành công!</h6>
+                        <small>@TempData["Success"]</small>
+                    </div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+    </div>
+
+    @* 1. THANH TÌM KIẾM VÀ LỌC *@
+    <div class="card shadow-sm border-0 mb-4 rounded-4 overflow-hidden">
+        <div class="card-body p-4 bg-white">
+            @using (Html.BeginForm("Index", "THIETBI_65134382", FormMethod.Get, new { @class = "row g-3 align-items-end" }))
+            {
+                <div class="col-lg-4 col-md-6">
+                    <label class="form-label small fw-bold text-muted ms-2">Tìm kiếm</label>
+                    <div class="input-group border rounded-pill overflow-hidden bg-light shadow-sm">
+                        <span class="input-group-text bg-transparent border-0 ps-3">
+                            <i class="bi bi-search text-primary fw-bold"></i>
+                        </span>
+                        <input type="text" name="searchString" class="form-control border-0 bg-transparent py-2"
+                               placeholder="Tên dòng, số seri..." value="@Request.QueryString["searchString"]">
+                        <button class="btn btn-primary px-4 fw-bold shadow-sm" type="submit">Tìm</button>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-3">
+                    <div class="form-floating shadow-sm rounded-3">
+                        @Html.DropDownList("maPhong", (SelectList)ViewBag.maPhong, "Tất cả phòng", new { @class = "form-select border-0 bg-light", onchange = "this.form.submit()" })
+                        <label class="small text-muted fw-bold">Phòng quản lý</label>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-3">
+                    <div class="form-floating shadow-sm rounded-3">
+                        @Html.DropDownList("trangThai", (List<SelectListItem>)ViewBag.trangThaiList, "Tất cả trạng thái", new { @class = "form-select border-0 bg-light", onchange = "this.form.submit()" })
+                        <label class="small text-muted fw-bold">Trạng thái</label>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-12 text-lg-end pb-1">
+                    <a href="@Url.Action("Index")" class="btn btn-light rounded-pill px-3 me-2 shadow-sm fw-bold py-2 border">
+                        <i class="bi bi-arrow-clockwise me-1"></i>Làm mới
+                    </a>
+                    @if (userRole == "1")
+                    {
+                        <a href="@Url.Action("Create")" class="btn btn-primary rounded-pill px-4 shadow fw-bold py-2 transition-all hover-lift">
+                            <i class="bi bi-plus-circle-fill me-2"></i>Thêm thiết bị
+                        </a>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="card shadow-premium border-0 rounded-4 overflow-hidden bg-white mb-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-primary bg-opacity-10 text-primary border-bottom">
+                    <tr>
+                        <th class="ps-4 py-3 text-center" style="width: 100px;">Hình ảnh</th>
+                        <th>Thông tin thiết bị</th>
+                        <th>Mã TB / Seri</th>
+                        <th>Vị trí phòng</th>
+                        <th class="text-center">Trạng thái</th>
+                        <th class="text-center pe-4">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="transition-all border-bottom border-light row-hover">
+                            <td class="ps-4 py-3 text-center">
+                                @if (!string.IsNullOrEmpty(item.HINHANH))
+                                {
+                                    <img src="~/Images/@item.HINHANH" class="rounded-3 shadow-sm border border-2 border-white img-thumbnail-custom" alt="TB" />
+                                }
+                                else
+                                {
+                                    <div class="bg-secondary bg-opacity-10 rounded-3 border d-flex align-items-center justify-content-center shadow-sm no-image-placeholder mx-auto">
+                                        <i class="bi bi-image text-muted opacity-25 fs-4"></i>
+                                    </div>
+                                }
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark fs-6">@item.DONGTHIETBI.TENDONGTB</div>
+                                <span class="text-muted smaller"><i class="bi bi-calendar-check me-1"></i>Nhập: @(item.NGAYNHAP.HasValue ? item.NGAYNHAP.Value.ToString("dd/MM/yyyy") : "---")</span>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-primary font-monospace">@item.MATB.Trim()</div>
+                                <div class="text-muted small">S/N: @item.SERI</div>
+                            </td>
+                            <td>
+                                <span class="badge rounded-pill bg-info bg-opacity-10 text-info border border-info border-opacity-25 px-3">
+                                    <i class="bi bi-geo-alt-fill me-1"></i>@item.PHONG.TENPHONG
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                @{
+                                    string statusClean = item.TRANGTHAI.Trim();
+                                    if (statusClean == "Sẵn dùng" || statusClean == "Sẵn sàng")
+                                    {
+                                        <span class="badge-status badge-ready"><i class="bi bi-check-circle-fill me-1"></i>@statusClean</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge-status badge-busy"><i class="bi bi-person-dash-fill me-1"></i>@statusClean</span>
+                                    }
+                                }
+                            </td>
+                            <td class="text-center pe-4">
+                                <div class="d-flex justify-content-center gap-2">
+                                    @if (userRole == "3")
+                                    {
+                                        if (statusClean == "Sẵn dùng" || statusClean == "Sẵn sàng")
+                                        {
+                                            <a href="@Url.Action("SinhVienCreate", "PHIEUMUON_65134382", new { maTB = item.MATB.Trim() })"
+                                               class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm">
+                                                <i class="bi bi-info-circle me-1"></i> Xem chi tiết
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <button class="btn btn-secondary btn-sm rounded-pill opacity-50 px-3 fw-bold" disabled>Đang bận</button>
+                                        }
+                                    }
+
+                                    @if (userRole == "1" || userRole == "2")
+                                    {
+                                        <a href="@Url.Action("Edit", new { id = item.MATB.Trim() })" class="btn-action-circle btn-edit" title="Sửa"><i class="bi bi-pencil-fill"></i></a>
+                                        <a href="@Url.Action("Details", new { id = item.MATB.Trim() })" class="btn-action-circle btn-details" title="Chi tiết"><i class="bi bi-eye-fill"></i></a>
+                                        if (userRole == "1")
+                                        {
+                                            <a href="@Url.Action("Delete", new { id = item.MATB.Trim() })" class="btn-action-circle btn-delete" title="Xóa"><i class="bi bi-trash3-fill"></i></a>
+                                        }
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @* 3. PHÂN TRANG *@
+        <div class="card-footer bg-white py-4 border-top">
+            <div class="d-flex flex-column align-items-center">
+                <div class="pagination-container mb-2">
+                    @Html.PagedListPager(Model, page => Url.Action("Index",
+                        new { page, searchString = Request.QueryString["searchString"], maPhong = Request.QueryString["maPhong"], trangThai = Request.QueryString["trangThai"] }),
+                        new PagedListRenderOptions
+                        {
+                            UlElementClasses = new[] { "pagination", "pagination-custom", "m-0" },
+                            LiElementClasses = new[] { "page-item" },
+                            DisplayLinkToFirstPage = PagedListDisplayMode.Always,
+                            DisplayLinkToLastPage = PagedListDisplayMode.Always,
+                            DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+                            DisplayLinkToNextPage = PagedListDisplayMode.Always,
+                            LinkToFirstPageFormat = "« Đầu",
+                            LinkToLastPageFormat = "Cuối »",
+                            LinkToPreviousPageFormat = "‹ Trước",
+                            LinkToNextPageFormat = "Sau ›",
+                            MaximumPageNumbersToDisplay = 5
+                        })
+                </div>
+                <small class="text-muted">Trang @Model.PageNumber / @Model.PageCount (Tổng @Model.TotalItemCount thiết bị)</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .img-thumbnail-custom {
+        width: 70px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    .no-image-placeholder {
+        width: 70px;
+        height: 50px;
+        border-radius: 10px;
+    }
+
+    .badge-status {
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .badge-ready {
+        background: #dcfce7;
+        color: #15803d;
+    }
+
+    .badge-busy {
+        background: #fee2e2;
+        color: #dc2626;
+    }
+
+    .btn-muon {
+        background: linear-gradient(135deg, #0061f2 0%, #004db5 100%);
+        color: white !important;
+        border-radius: 50px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        padding: 6px 18px;
+        border: none;
+    }
+
+        .btn-muon:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+            box-shadow: 0 4px 12px rgba(0, 97, 242, 0.3);
+        }
+
+    .btn-action-circle {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        border: 1px solid #e2e8f0;
+        transition: 0.2s;
+    }
+
+    .btn-edit {
+        color: #d97706;
+        background: #fffbeb;
+    }
+
+        .btn-edit:hover {
+            background: #d97706;
+            color: white;
+        }
+
+    .btn-details {
+        color: #2563eb;
+        background: #eff6ff;
+    }
+
+        .btn-details:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+    .btn-delete {
+        color: #dc2626;
+        background: #fef2f2;
+    }
+
+        .btn-delete:hover {
+            background: #dc2626;
+            color: white;
+        }
+
+    .pagination-custom {
+        gap: 4px;
+    }
+
+        .pagination-custom .page-item a, .pagination-custom .page-item span {
+            border-radius: 8px !important;
+            padding: 8px 14px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .pagination-custom .page-item.active span {
+            background: #0061f2;
+            color: white;
+            border-color: #0061f2;
+        }
+
+    .animate-fade-in {
+        animation: fadeIn 0.6s ease-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<script>
+    // Tự động ẩn thông báo sau 4 giây
+    window.setTimeout(function () {
+        $(".alert").fadeTo(500, 0).slideUp(500, function () { $(this).remove(); });
+    }, 4000);
+</script>

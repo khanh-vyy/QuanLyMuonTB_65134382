@@ -1,0 +1,355 @@
+﻿@model QuanLyMuonTB_65134382.Models.SINHVIEN
+
+@{
+    ViewBag.Title = "Thêm mới sinh viên";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134382.cshtml";
+}
+
+<div class="container-fluid px-4 py-4 animate-fade-in">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb bg-white shadow-sm px-3 py-2 rounded-pill">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index")" class="text-decoration-none text-muted">Sinh viên</a></li>
+            <li class="breadcrumb-item active fw-bold text-primary">Thêm mới hồ sơ</li>
+        </ol>
+    </nav>
+
+    <div class="card shadow-premium border-0 rounded-5 overflow-hidden bg-white">
+        <div class="card-header bg-blue-modern-gradient py-4 text-white border-0">
+            <div class="d-flex align-items-center justify-content-between px-3">
+                <h5 class="mb-0 fw-bold text-uppercase letter-spacing-2">
+                    <i class="bi bi-person-plus-fill me-2"></i> KHỞI TẠO HỒ SƠ SINH VIÊN
+                </h5>
+                <span class="badge bg-white text-primary rounded-pill px-3 py-2 fw-bold shadow-sm">NEW STUDENT</span>
+            </div>
+        </div>
+
+        <div class="card-body p-4 p-lg-5 bg-white">
+            @using (Html.BeginForm("Create", "SINHVIEN_65134382", FormMethod.Post, new { enctype = "multipart/form-data", @id = "createForm", @class = "needs-validation" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="row g-5">
+                    <div class="col-lg-8 border-end-light">
+                        <h6 class="text-primary fw-bold text-uppercase mb-4 small letter-spacing-2">
+                            <span class="blue-decorator me-2"></span>Thông tin định danh & Liên lạc
+                        </h6>
+
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label class="modern-label">Mã số sinh viên <span class="text-danger">*</span></label>
+                                <div class="input-group-modern">
+                                    <span class="input-icon"><i class="bi bi-card-text"></i></span>
+                                    @Html.EditorFor(model => model.MASV, new { htmlAttributes = new { @class = "modern-input", placeholder = "Ví dụ: 65134382", required = "required" } })
+                                </div>
+                                @Html.ValidationMessageFor(model => model.MASV, "", new { @class = "text-danger smaller mt-1 d-block" })
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="modern-label">Họ và tên sinh viên <span class="text-danger">*</span></label>
+                                <div class="input-group-modern">
+                                    <span class="input-icon"><i class="bi bi-person"></i></span>
+                                    @Html.EditorFor(model => model.TENSV, new { htmlAttributes = new { @class = "modern-input", placeholder = "Nguyễn Văn A", required = "required" } })
+                                </div>
+                                @Html.ValidationMessageFor(model => model.TENSV, "", new { @class = "text-danger smaller mt-1 d-block" })
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="modern-label">Số điện thoại</label>
+                                <div class="input-group-modern">
+                                    <span class="input-icon"><i class="bi bi-phone"></i></span>
+                                    @Html.EditorFor(model => model.SDT, new { htmlAttributes = new { @class = "modern-input", type = "tel", placeholder = "09x xxx xxxx" } })
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="modern-label">Địa chỉ Email</label>
+                                <div class="input-group-modern">
+                                    <span class="input-icon"><i class="bi bi-envelope"></i></span>
+                                    @Html.EditorFor(model => model.EMAIL, new { htmlAttributes = new { @class = "modern-input", type = "email", placeholder = "sv@university.edu.vn" } })
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="modern-label">Ngày sinh</label>
+                                <div class="input-group-modern">
+                                    <span class="input-icon"><i class="bi bi-calendar-event"></i></span>
+                                    @Html.TextBoxFor(model => model.NGAYSINH, new { @class = "modern-input", type = "date" })
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="modern-label d-block">Giới tính</label>
+                                <div class="d-flex mt-2 gap-4">
+                                    <div class="form-check custom-radio">
+                                        @Html.RadioButtonFor(model => model.GIOITINH, "Nam", new { @id = "nam", @class = "form-check-input", @checked = "checked" })
+                                        <label class="form-check-label fw-bold" for="nam">Nam</label>
+                                    </div>
+                                    <div class="form-check custom-radio">
+                                        @Html.RadioButtonFor(model => model.GIOITINH, "Nữ", new { @id = "nu", @class = "form-check-input" })
+                                        <label class="form-check-label fw-bold" for="nu">Nữ</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="modern-label">Khoa quản lý</label>
+                                @Html.DropDownList("MAKHOA", null, "-- Chọn Khoa --", htmlAttributes: new { @class = "modern-select" })
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="modern-label">Chuyên ngành</label>
+                                @Html.DropDownList("MANGANH", null, "-- Chọn Ngành --", htmlAttributes: new { @class = "modern-select" })
+                            </div>
+
+                            <div class="col-12">
+                                <label class="modern-label">Địa chỉ thường trú</label>
+                                <div class="input-group-modern align-items-start py-2">
+                                    <span class="input-icon mt-1"><i class="bi bi-geo-alt"></i></span>
+                                    @Html.TextAreaFor(model => model.DIACHI, new { @class = "modern-input border-0", rows = "2", placeholder = "Số nhà, tên đường, xã/phường...", style = "resize:none; padding-left: 2.8rem;" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 text-center">
+                        <div class="sticky-top" style="top: 20px; z-index: 1;">
+                            <h6 class="text-primary fw-bold text-uppercase mb-4 small letter-spacing-2 text-start">Ảnh hồ sơ sinh viên</h6>
+
+                            <div class="position-relative d-inline-block mb-4">
+                                <div class="avatar-preview-wrapper shadow-premium border border-5 border-white rounded-circle overflow-hidden mx-auto">
+                                    <img id="imgPreview" src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+                                         style="width: 220px; height: 220px; object-fit: cover;" />
+                                </div>
+                                <label for="uploadAnh" class="avatar-edit-btn shadow-lg">
+                                    <i class="bi bi-camera-fill"></i>
+                                </label>
+                                <input type="file" name="uploadAnh" id="uploadAnh" class="d-none" accept="image/*" onchange="previewImage(event)" />
+                            </div>
+
+                            <div class="p-3 bg-light rounded-4 border border-dashed text-start">
+                                <p class="text-muted smaller mb-0 italic">
+                                    <i class="bi bi-info-circle me-1"></i> Ảnh thẻ giúp nhận diện sinh viên khi thực hiện mượn trả thiết bị.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-4 border-top d-flex justify-content-center gap-4 align-items-center">
+                    <a href="@Url.Action("Index")" class="btn btn-white-modern btn-lg px-5 rounded-pill shadow-sm text-secondary fw-bold transition-all hover-lift border">
+                        <i class="bi bi-arrow-left me-2"></i> QUAY LẠI
+                    </a>
+
+                    <button type="submit" class="btn btn-blue-modern btn-lg px-5 rounded-pill shadow-lg transition-all hover-lift fw-bold">
+                        <i class="bi bi-cloud-arrow-up-fill me-2"></i> LƯU HỒ SƠ SINH VIÊN
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    
+    @@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+    body {
+        background-color: #f0f2f5;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .rounded-5 {
+        border-radius: 1.5rem !important;
+    }
+
+    .shadow-premium {
+        box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+    }
+
+    .letter-spacing-2 {
+        letter-spacing: 0.08rem;
+    }
+
+    .blue-decorator {
+        width: 6px;
+        height: 18px;
+        background: #0061f2;
+        border-radius: 4px;
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    .modern-label {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        font-weight: 800;
+        color: #94a3b8;
+        letter-spacing: 0.04rem;
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+
+    .input-group-modern {
+        position: relative;
+        display: flex;
+        align-items: center;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.75rem;
+        padding: 4px 15px;
+        transition: all 0.2s;
+    }
+
+        .input-group-modern:focus-within {
+            background: #fff;
+            border-color: #0061f2;
+            box-shadow: 0 0 0 4px rgba(0, 97, 242, 0.08);
+        }
+
+    .input-icon {
+        position: absolute;
+        left: 15px;
+        color: #0061f2;
+        font-size: 1.1rem;
+    }
+
+    .modern-input, .modern-select {
+        width: 100%;
+        padding: 10px 10px 10px 30px;
+        background: transparent;
+        border: none;
+        outline: none;
+        font-weight: 600;
+        color: #1e293b;
+    }
+
+    .modern-select {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.75rem;
+        padding-left: 15px;
+        transition: all 0.2s;
+        cursor: pointer;
+    }
+
+        .modern-select:focus {
+            background: #fff;
+            border-color: #0061f2;
+        }
+
+    .btn-lg {
+        padding: 14px 45px !important;
+        font-size: 1.1rem !important;
+        letter-spacing: 0.5px;
+    }
+
+    .btn-blue-modern {
+        background: linear-gradient(135deg, #0061f2 0%, #004db5 100%);
+        color: white;
+        border: none;
+    }
+
+        .btn-blue-modern:hover {
+            color: white;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px -5px rgba(0, 97, 242, 0.3) !important;
+        }
+
+    .btn-white-modern {
+        background-color: #f8fafc;
+        border: 1.5px solid #e2e8f0;
+        color: #64748b;
+    }
+
+        .btn-white-modern:hover {
+            background-color: #fff;
+            border-color: #0061f2;
+            color: #0061f2;
+            transform: translateY(-4px);
+        }
+
+    .avatar-preview-wrapper {
+        width: 230px;
+        height: 230px;
+        border-radius: 50%;
+    }
+
+    .avatar-edit-btn {
+        position: absolute;
+        bottom: 15px;
+        right: 15px;
+        width: 48px;
+        height: 48px;
+        background: #0061f2;
+        color: white;
+        border-radius: 50%;
+        border: 4px solid white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .avatar-edit-btn:hover {
+            transform: scale(1.1);
+            background: #004db5;
+        }
+
+    .bg-blue-modern-gradient {
+        background: linear-gradient(135deg, #0061f2 0%, #004db5 100%);
+    }
+
+    .border-end-light {
+        border-right: 1px solid #f1f3f5;
+    }
+
+    .border-dashed {
+        border-style: dashed !important;
+        border-width: 2px !important;
+        border-color: #cbd5e1 !important;
+    }
+
+    .transition-all {
+        transition: all 0.3s ease;
+    }
+
+    .hover-lift:hover {
+        transform: translateY(-4px);
+    }
+
+    .italic {
+        font-style: italic;
+    }
+
+    .animate-fade-in {
+        animation: fadeIn 0.6s ease-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+@section Scripts {
+    <script>
+        function previewImage(event) {
+            const output = document.getElementById('imgPreview');
+            if (event.target.files && event.target.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function () {
+                    output.src = reader.result;
+                };
+                reader.readAsDataURL(event.target.files[0]);
+            }
+        }
+    </script>
+}

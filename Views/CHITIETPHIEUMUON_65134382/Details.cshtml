@@ -1,0 +1,178 @@
+﻿@model QuanLyMuonTB_65134382.Models.CHITIETPHIEUMUON
+
+@{
+    ViewBag.Title = "Chi tiết phiếu mượn";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134382.cshtml";
+}
+
+<div class="container-fluid px-4 py-4 animate-fade-in">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb bg-white shadow-sm px-4 py-3 rounded-pill border-0">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")" class="text-decoration-none text-muted transition-all hover-blue"><i class="bi bi-house-door-fill me-1"></i> Trang chủ</a></li>
+            <li class="breadcrumb-item"><a href="@Url.Action("Index")" class="text-decoration-none text-muted transition-all hover-blue">Danh sách chi tiết</a></li>
+            <li class="breadcrumb-item active fw-bold text-primary" aria-current="page">Chi tiết bản ghi</li>
+        </ol>
+    </nav>
+
+    <div class="card shadow-premium border-0 rounded-5 overflow-hidden bg-white">
+        <div class="card-header bg-white py-4 px-4 border-bottom border-light">
+            <div class="d-flex align-items-center justify-content-between">
+                <h5 class="mb-0 fw-bold text-dark d-flex align-items-center">
+                    <span class="blue-decorator me-3 shadow-blue"></span>
+                    THÔNG TIN CHI TIẾT THIẾT BỊ TRONG PHIẾU
+                </h5>
+                <span class="badge rounded-pill @(Model.NGAYTRA.HasValue ? "bg-success-soft text-success" : "bg-warning-soft text-warning") px-3 py-2 fw-bold border border-light shadow-xs">
+                    @(Model.NGAYTRA.HasValue ? "Đã trả máy" : "Đang mượn")
+                </span>
+            </div>
+        </div>
+
+        <div class="card-body p-4 p-lg-5">
+            <div class="row g-5">
+                <div class="col-lg-4 text-center border-end border-light">
+                    <div class="form-section-label mb-3 text-start">Hình ảnh thiết bị</div>
+                    <div class="image-detail-container p-2 rounded-4 bg-light shadow-sm d-inline-block">
+                        @if (!string.IsNullOrEmpty(Model.THIETBI.HINHANH))
+                        {
+                            <img src="~/Images/@Model.THIETBI.HINHANH" class="rounded-4 img-fluid shadow-sm" style="max-height: 250px; object-fit: cover;" alt="TB" />
+                        }
+                        else
+                        {
+                            <div class="bg-secondary bg-opacity-10 rounded-4 d-flex align-items-center justify-content-center" style="width: 250px; height: 200px;">
+                                <i class="bi bi-image text-muted opacity-25 fs-1"></i>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="form-section-label mb-4 text-primary">Thông tin mượn trả</div>
+
+                    <div class="row mb-4 border-bottom border-light pb-3">
+                        <div class="col-sm-4 modern-label text-muted">Mã phiếu mượn</div>
+                        <div class="col-sm-8 fw-bold text-dark font-monospace fs-5">@Model.MAPM</div>
+                    </div>
+
+                    <div class="row mb-4 border-bottom border-light pb-3">
+                        <div class="col-sm-4 modern-label text-muted">Mã thiết bị</div>
+                        <div class="col-sm-8 fw-bold text-primary fs-6">@Model.MATB</div>
+                    </div>
+
+                    <div class="row mb-4 border-bottom border-light pb-3">
+                        <div class="col-sm-4 modern-label text-muted">Người quản lý lập phiếu</div>
+                        <div class="col-sm-8 fw-bold text-dark">
+                            <i class="bi bi-person-badge me-2 text-info"></i>@Model.PHIEUMUON.MANV
+                        </div>
+                    </div>
+
+                    <div class="row mb-4 border-bottom border-light pb-3">
+                        <div class="col-sm-4 modern-label text-muted">Ngày trả thực tế</div>
+                        <div class="col-sm-8">
+                            <span class="fw-bold @(Model.NGAYTRA.HasValue ? "text-success" : "text-danger")">
+                                <i class="bi bi-calendar-check me-2"></i>
+                                @(Model.NGAYTRA.HasValue ? Model.NGAYTRA.Value.ToString("dd/MM/yyyy") : "Chưa hoàn trả máy")
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-top border-light d-flex gap-3 justify-content-end">
+                <a href="@Url.Action("Index")" class="btn btn-light rounded-pill px-4 py-2 fw-bold text-secondary transition-all hover-lift">
+                    <i class="bi bi-arrow-left me-2"></i>QUAY LẠI DANH SÁCH
+                </a>
+                <a href="@Url.Action("Edit", new { mapm = Model.MAPM, matb = Model.MATB })" class="btn btn-blue-modern px-5 rounded-pill py-2 fw-bold shadow-lg transition-all hover-lift">
+                    <i class="bi bi-pencil-square me-2"></i>CHỈNH SỬA THÔNG TIN
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+
+    .blue-decorator {
+        width: 6px;
+        height: 24px;
+        background: #0061f2;
+        border-radius: 10px;
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    .shadow-blue {
+        box-shadow: 0 0 10px rgba(0, 97, 242, 0.3);
+    }
+
+    .shadow-premium {
+        box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    }
+
+    .rounded-5 {
+        border-radius: 1.5rem !important;
+    }
+
+    .shadow-xs {
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .form-section-label {
+        font-size: 0.85rem;
+        font-weight: 800;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.05rem;
+    }
+
+    .modern-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #1e293b;
+        text-transform: uppercase;
+    }
+
+    .bg-success-soft {
+        background-color: #dcfce7;
+        color: #15803d;
+    }
+
+    .bg-warning-soft {
+        background-color: #fef9c3;
+        color: #a16207;
+    }
+
+    .btn-blue-modern {
+        background: linear-gradient(135deg, #0061f2 0%, #004db5 100%);
+        color: white;
+        border: none;
+    }
+
+        .btn-blue-modern:hover {
+            color: white;
+            filter: brightness(1.1);
+        }
+
+    .hover-lift:hover {
+        transform: translateY(-3px);
+    }
+
+    .transition-all {
+        transition: all 0.3s ease;
+    }
+
+    .animate-fade-in {
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>

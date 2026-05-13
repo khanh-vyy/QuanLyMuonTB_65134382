@@ -1,0 +1,324 @@
+﻿@using PagedList.Mvc;
+@model PagedList.IPagedList<QuanLyMuonTB_65134382.Models.CHITIETPHIEUMUON>
+
+@{
+    ViewBag.Title = "Danh sách chi tiết mượn thiết bị";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134382.cshtml";
+    string userRole = Session["UserRole"]?.ToString();
+}
+
+<div class="container-fluid px-4 py-4 animate-fade-in">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb bg-white shadow-sm px-4 py-3 rounded-pill border-0">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")" class="text-decoration-none text-muted transition-all hover-blue"><i class="bi bi-house-door-fill me-1"></i> Trang chủ</a></li>
+            <li class="breadcrumb-item active fw-bold text-primary" aria-current="page">Chi tiết mượn thiết bị</li>
+        </ol>
+    </nav>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show rounded-4 shadow-sm border-0 mb-4 animate-fade-in">
+            <i class="bi bi-check-circle-fill me-2"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card shadow-premium border-0 rounded-5 overflow-hidden bg-white">
+        <div class="card-header bg-white py-4 px-4 border-bottom border-light">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <h5 class="mb-0 fw-bold text-dark d-flex align-items-center">
+                        <span class="blue-decorator me-3 shadow-blue"></span>
+                        CHI TIẾT MƯỢN THIẾT BỊ
+                    </h5>
+                    <small class="text-muted mt-1 d-block italic">Tổng cộng: <span class="fw-bold text-primary">@Model.TotalItemCount</span> bản ghi</small>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="@Url.Action("Index")" class="btn btn-light rounded-pill px-3 shadow-sm border" title="Làm mới dữ liệu">
+                        <i class="bi bi-arrow-clockwise"></i>
+                    </a>
+                    <a href="@Url.Action("Create")" class="btn btn-blue-modern px-4 rounded-pill shadow-lg transition-all hover-lift fw-bold">
+                        <i class="bi bi-plus-circle-fill me-2"></i> THÊM BẢN GHI
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light-subtle text-uppercase">
+                        <tr>
+                            <th class="ps-4 py-3 modern-label text-center">Hình ảnh</th>
+                            <th class="py-3 modern-label">Mã phiếu</th>
+                            <th class="py-3 modern-label">Thông tin mượn</th>
+                            <th class="py-3 modern-label text-center">Ngày trả thực tế</th>
+                            <th class="py-3 modern-label text-center">Trạng thái</th>
+                            <th class="py-3 modern-label text-center" style="width: 250px">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr class="transition-all">
+                                <td class="ps-4 py-3 text-center">
+                                    @if (item.THIETBI != null && !string.IsNullOrEmpty(item.THIETBI.HINHANH))
+                                    {
+                                        <img src="~/Images/@item.THIETBI.HINHANH" class="rounded-3 shadow-sm border img-thumbnail-custom" alt="TB" />
+                                    }
+                                    else
+                                    {
+                                        <div class="bg-secondary bg-opacity-10 rounded-3 border d-flex align-items-center justify-content-center no-image-placeholder mx-auto">
+                                            <i class="bi bi-image text-muted opacity-25"></i>
+                                        </div>
+                                    }
+                                </td>
+                                <td class="fw-bold text-dark font-monospace fs-6">@item.MAPM.Trim()</td>
+                                <td>
+                                    <div class="fw-bold text-primary">@item.MATB.Trim()</div>
+                                    <div class="text-muted small">
+                                        <i class="bi bi-person-circle me-1"></i>SV: @(item.PHIEUMUON?.SINHVIEN?.TENSV ?? "N/A") <br />
+                                        <i class="bi bi-calendar-event me-1"></i>Mượn: @(item.PHIEUMUON?.NGAYMUON?.ToString("dd/MM/yyyy") ?? "---")
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    @if (item.NGAYTRA.HasValue)
+                                    {
+                                        <div class="date-badge mx-auto bg-success-soft text-success">
+                                            <i class="bi bi-calendar-check me-1"></i> @item.NGAYTRA.Value.ToString("dd/MM/yyyy")
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-danger italic small fw-bold"><i class="bi bi-clock-history me-1"></i>Chưa trả máy</span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    @if (item.PHIEUMUON != null)
+                                    {
+                                        string status = item.PHIEUMUON.TRANGTHAI?.Trim();
+                                        string badgeClass = "bg-warning-soft text-warning";
+                                        if (status == "Đang mượn") { badgeClass = "bg-primary-soft text-primary"; }
+                                        else if (status == "Đã trả") { badgeClass = "bg-success-soft text-success"; }
+
+                                        <span class="badge rounded-pill @badgeClass px-3 py-2 fw-bold border border-light shadow-sm">@status</span>
+                                    }
+                                </td>
+                                <td class="text-center pe-4">
+                                    <div class="d-flex justify-content-center gap-2">
+                                        @if ((userRole == "1" || userRole == "2") && item.PHIEUMUON?.TRANGTHAI?.Trim() == "Chờ duyệt")
+                                        {
+                                            <a href="@Url.Action("DuyetPhieu", "PHIEUMUON_65134382", new { id = item.MAPM.Trim() })"
+                                               class="btn btn-sm btn-success rounded-pill px-3 fw-bold shadow-sm transition-all hover-lift"
+                                               onclick="return confirm('Xác nhận bàn giao thiết bị cho sinh viên và duyệt phiếu @item.MAPM.Trim()?')">
+                                                <i class="bi bi-check-all me-1"></i> Duyệt
+                                            </a>
+                                        }
+
+                                        <a href="@Url.Action("Edit", new { mapm = item.MAPM.Trim(), matb = item.MATB.Trim() })" class="btn-action-circle btn-edit" title="Cập nhật trả máy"><i class="bi bi-pencil-square"></i></a>
+                                        <a href="@Url.Action("Details", new { mapm = item.MAPM.Trim(), matb = item.MATB.Trim() })" class="btn-action-circle btn-details" title="Xem chi tiết"><i class="bi bi-eye-fill"></i></a>
+                                        @if (userRole == "1")
+                                        {
+                                            <a href="@Url.Action("Delete", new { mapm = item.MAPM.Trim(), matb = item.MATB.Trim() })" class="btn-action-circle btn-delete" title="Xóa bản ghi"><i class="bi bi-trash3-fill"></i></a>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card-footer bg-white py-4 border-top-0">
+            <div class="d-flex flex-column align-items-center gap-3">
+                <div class="text-muted small fw-bold">
+                    Trang <span class="text-primary fs-5">@Model.PageNumber</span> / @Model.PageCount
+                </div>
+
+                <div class="pagination-container">
+                    @Html.PagedListPager(Model, page => Url.Action("Index", new { page, searchString = ViewBag.CurrentSearch }),
+                    new PagedListRenderOptions
+                    {
+                        UlElementClasses = new[] { "pagination", "pagination-custom", "m-0" },
+                        LiElementClasses = new[] { "page-item" },
+                        DisplayLinkToFirstPage = PagedListDisplayMode.Always,
+                        DisplayLinkToLastPage = PagedListDisplayMode.Always,
+                        LinkToFirstPageFormat = "« Đầu",
+                        LinkToLastPageFormat = "Cuối »",
+                        LinkToPreviousPageFormat = "‹ Trước",
+                        LinkToNextPageFormat = "Sau ›",
+                        MaximumPageNumbersToDisplay = 5
+                    })
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    
+    .shadow-premium {
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .rounded-5 {
+        border-radius: 1.5rem !important;
+    }
+
+    .blue-decorator {
+        width: 6px;
+        height: 24px;
+        background: #0061f2;
+        border-radius: 10px;
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    .shadow-blue {
+        box-shadow: 0 0 10px rgba(0, 97, 242, 0.3);
+    }
+
+    .modern-label {
+        font-size: 0.65rem;
+        font-weight: 800;
+        color: #94a3b8;
+        letter-spacing: 0.08rem;
+    }
+
+    .img-thumbnail-custom {
+        width: 60px;
+        height: 45px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .no-image-placeholder {
+        width: 60px;
+        height: 45px;
+        border-radius: 8px;
+    }
+
+    .bg-success-soft {
+        background-color: #dcfce7;
+        color: #15803d;
+    }
+
+    .bg-warning-soft {
+        background-color: #fffbeb;
+        color: #b45309;
+    }
+
+    .bg-primary-soft {
+        background-color: #eff6ff;
+        color: #1d4ed8;
+    }
+
+    .date-badge {
+        padding: 4px 12px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        width: fit-content;
+    }
+
+    .pagination-custom .page-item a, .pagination-custom .page-item span {
+        border: none;
+        border-radius: 50% !important;
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: #64748b;
+        background-color: #f8fafc;
+        transition: 0.3s;
+        margin: 0 2px;
+    }
+
+    .pagination-custom .page-item.active span {
+        background-color: #0061f2 !important;
+        color: white !important;
+        box-shadow: 0 4px 10px rgba(0, 97, 242, 0.3);
+    }
+
+    .pagination-custom .page-item a:hover {
+        background-color: #e2e8f0;
+        color: #0061f2;
+    }
+
+    .btn-blue-modern {
+        background: linear-gradient(135deg, #0061f2 0%, #004db5 100%);
+        color: white;
+        border: none;
+    }
+
+        .btn-blue-modern:hover {
+            color: white;
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+        }
+
+    .btn-action-circle {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: 0.2s;
+        border: 1px solid #e2e8f0;
+    }
+
+    .btn-edit {
+        color: #d97706;
+        background: #fffbeb;
+    }
+
+        .btn-edit:hover {
+            background: #d97706;
+            color: white;
+        }
+
+    .btn-details {
+        color: #2563eb;
+        background: #eff6ff;
+    }
+
+        .btn-details:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+    .btn-delete {
+        color: #dc2626;
+        background: #fef2f2;
+    }
+
+        .btn-delete:hover {
+            background: #dc2626;
+            color: white;
+        }
+
+    .animate-fade-in {
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .italic {
+        font-style: italic;
+    }
+</style>

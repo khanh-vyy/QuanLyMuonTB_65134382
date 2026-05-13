@@ -1,0 +1,208 @@
+﻿@model QuanLyMuonTB_65134382.Models.NGANH
+
+@{
+    ViewBag.Title = "Xác nhận xóa Ngành";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134382.cshtml";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<div class="container-fluid px-4 py-5 animate-fade-in">
+    <nav aria-label="breadcrumb" class="mb-5">
+        <ol class="breadcrumb bg-white shadow-sm px-4 py-3 rounded-pill border-0">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index")" class="text-decoration-none text-muted fw-medium"><i class="bi bi-mortardboard me-1"></i> Danh sách Ngành</a></li>
+            <li class="breadcrumb-item active text-danger fw-bold" aria-current="page">Xác nhận gỡ bỏ</li>
+        </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+        <div class="col-xl-6 col-lg-8">
+            <div class="card shadow-premium border-0 rounded-5 overflow-hidden bg-white">
+
+                <div class="card-header bg-gradient-danger py-5 text-white border-0 text-center position-relative">
+                    <div class="header-overlay"></div>
+                    <div class="position-relative z-index-1">
+                        <div class="warning-icon-circle mx-auto mb-3 shadow-lg">
+                            <i class="bi bi-trash3-fill"></i>
+                        </div>
+                        <h2 class="fw-800 text-uppercase mb-1 tracking-tight">Xóa Ngành Học</h2>
+                        <p class="mb-0 opacity-75 fw-medium small">Lưu ý: Hành động này không thể khôi phục</p>
+                    </div>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <div class="text-center mb-5">
+                        <h4 class="text-dark fw-bold mb-2">Bạn có chắc chắn muốn xóa?</h4>
+                        <p class="text-muted px-lg-5">Dữ liệu về ngành này sẽ bị loại bỏ vĩnh viễn khỏi hệ thống quản lý.</p>
+                    </div>
+
+                    <div class="delete-info-box rounded-4 p-4 mb-5 border border-dashed border-danger border-opacity-25">
+                        <div class="row align-items-center">
+                            <div class="col-sm-4 text-muted fw-bold text-uppercase smaller-75 letter-spacing-1">Mã ngành:</div>
+                            <div class="col-sm-8 fw-800 text-danger fs-5 font-monospace">@Model.MANGANH</div>
+
+                            <div class="col-12 my-3 border-top border-light"></div>
+
+                            <div class="col-sm-4 text-muted fw-bold text-uppercase smaller-75 letter-spacing-1">Tên ngành:</div>
+                            <div class="col-sm-8 fw-800 text-dark fs-5">@Model.TENNGANH</div>
+                        </div>
+                    </div>
+
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="d-flex flex-column gap-3">
+                            <button type="submit" class="btn-modern btn-danger-static shadow-danger w-100 py-3">
+                                <i class="bi bi-check2-circle me-2"></i>TÔI XÁC NHẬN XÓA
+                            </button>
+
+                            <a href="@Url.Action("Index")" class="btn-modern btn-cancel-static w-100 py-3 text-decoration-none">
+                                <i class="bi bi-arrow-left me-2"></i>HUỶ BỎ VÀ QUAY LẠI
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="text-center mt-4 text-muted small">
+                <i class="bi bi-info-circle me-1"></i> Nếu ngành này đã có sinh viên hoặc lớp học, việc xóa sẽ bị hệ thống từ chối.
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    
+    body {
+        background-color: #f8fafc;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .fw-800 {
+        font-weight: 800;
+    }
+
+    .tracking-tight {
+        letter-spacing: -0.02em;
+    }
+
+    .rounded-5 {
+        border-radius: 2rem !important;
+    }
+
+    .shadow-premium {
+        box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    }
+
+    
+    .bg-gradient-danger {
+        background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+    }
+
+    .header-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+        background-size: 20px 20px;
+    }
+
+    .warning-icon-circle {
+        width: 70px;
+        height: 70px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        border: 2px solid rgba(255,255,255,0.4);
+        backdrop-filter: blur(4px);
+    }
+
+    
+    .delete-info-box {
+        background-color: #fffafb;
+    }
+
+    .smaller-75 {
+        font-size: 0.75rem;
+    }
+
+    .letter-spacing-1 {
+        letter-spacing: 1px;
+    }
+
+   
+    .btn-modern {
+        border-radius: 50px;
+        font-weight: 800;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.15s ease;
+        cursor: pointer;
+        border: none;
+        letter-spacing: 0.5px;
+    }
+
+    .btn-danger-static {
+        background-color: #dc2626;
+        color: white;
+    }
+
+        .btn-danger-static:hover {
+            background-color: #b91c1c;
+            transform: translateY(-1px);
+        }
+
+        .btn-danger-static:active {
+            transform: scale(0.95);
+            box-shadow: 0 2px 4px rgba(220, 38, 38, 0.2);
+        }
+
+    .shadow-danger {
+        box-shadow: 0 10px 20px -5px rgba(220, 38, 38, 0.3);
+    }
+
+    .btn-cancel-static {
+        background-color: #fff;
+        color: #64748b;
+        border: 1.5px solid #e2e8f0;
+    }
+
+        .btn-cancel-static:hover {
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        .btn-cancel-static:active {
+            transform: scale(0.95);
+            background-color: #f1f5f9;
+        }
+
+
+    .font-monospace {
+        font-family: 'Courier New', Courier, monospace;
+    }
+
+    .animate-fade-in {
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>

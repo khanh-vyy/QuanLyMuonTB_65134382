@@ -1,0 +1,303 @@
+﻿@model IEnumerable<QuanLyMuonTB_65134382.Models.PHIEUMUON>
+
+@{
+    ViewBag.Title = "Lịch sử mượn thiết bị";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134382.cshtml";
+}
+
+<div class="container-fluid px-4 py-5 animate-fade-in bg-light-subtle">
+
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-5">
+        <div class="mb-3 mb-md-0">
+            <h3 class="fw-bold text-dark mb-1 d-flex align-items-center">
+                <span class="bg-primary rounded-pill me-3" style="width: 6px; height: 30px;"></span>
+                LỊCH SỬ MƯỢN THIẾT BỊ
+            </h3>
+            <p class="text-muted ps-4 ms-1 mb-0 small">Theo dõi chi tiết trạng thái các phiếu đăng ký của bạn</p>
+        </div>
+        <div class="d-inline-flex align-items-center px-4 py-2 bg-white rounded-pill shadow-sm border border-light">
+            <div class="avatar-circle bg-primary-subtle text-primary me-2">
+                <i class="bi bi-person-fill"></i>
+            </div>
+            <div>
+                <small class="d-block text-muted" style="font-size: 0.7rem; line-height: 1;">Sinh viên</small>
+                <span class="fw-bold text-dark">@Session["MaSV"]</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-premium rounded-4 overflow-hidden bg-white">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 custom-table">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4 py-4 text-uppercase text-secondary small fw-bold" style="letter-spacing: 1px;">Mã phiếu</th>
+                        <th class="py-4 text-uppercase text-secondary small fw-bold">Ngày mượn</th>
+                        <th class="py-4 text-uppercase text-secondary small fw-bold">Ngày lập</th>
+                        <th class="py-4 text-center text-uppercase text-secondary small fw-bold">Trạng thái</th>
+                        <th class="py-4 text-center text-uppercase text-secondary small fw-bold" style="min-width: 180px;">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-5">
+                                <div class="py-4">
+                                    <div class="mb-3">
+                                        <i class="bi bi-folder2-open text-black-50" style="font-size: 4rem;"></i>
+                                    </div>
+                                    <h6 class="fw-bold text-dark">Chưa có dữ liệu</h6>
+                                    <p class="text-muted small mb-0">Bạn chưa thực hiện đăng ký mượn thiết bị nào.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model)
+                        {
+                            string status = item.TRANGTHAI?.Trim();
+                            <tr class="transition-hover">
+                                <td class="ps-4">
+                                    <div class="d-flex align-items-center">
+                                        <div class="icon-square bg-light text-primary rounded-3 me-3">
+                                            <i class="bi bi-ticket-perforated-fill"></i>
+                                        </div>
+                                        <span class="fw-bold text-dark font-monospace">@item.MAPM</span>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <span class="fw-medium text-dark">
+                                        @(item.NGAYMUON.HasValue ? item.NGAYMUON.Value.ToString("dd/MM/yyyy") : "--")
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="text-muted small">
+                                        <i class="bi bi-clock me-1"></i>
+                                        @(item.NGAYLAP.HasValue ? item.NGAYLAP.Value.ToString("dd/MM/yyyy HH:mm") : "--")
+                                    </span>
+                                </td>
+
+                                <td class="text-center">
+                                    @{
+                                        string badgeClass = "badge-soft-warning";
+                                        string iconStatus = "bi-hourglass-split";
+
+                                        if (status == "Đang mượn")
+                                        {
+                                            badgeClass = "badge-soft-primary";
+                                            iconStatus = "bi-play-circle-fill";
+                                        }
+                                        else if (status == "Đã trả")
+                                        {
+                                            badgeClass = "badge-soft-success";
+                                            iconStatus = "bi-check-circle-fill";
+                                        }
+                                        else if (status == "Đã hủy")
+                                        {
+                                            badgeClass = "badge-soft-danger";
+                                            iconStatus = "bi-x-circle-fill";
+                                        }
+                                    }
+                                    <span class="badge @badgeClass px-3 py-2 rounded-pill fw-bold">
+                                        <i class="bi @iconStatus me-1"></i> @status
+                                    </span>
+                                </td>
+
+                                <td class="text-center">
+                                    <div class="d-flex justify-content-center gap-2">
+                                        @if (status == "Chờ duyệt")
+                                        {
+                                            <button onclick="studentCancel('@item.MAPM.Trim()')"
+                                                    class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-bold d-flex align-items-center gap-2 shadow-sm-hover"
+                                                    title="Hủy yêu cầu">
+                                                <i class="bi bi-trash3"></i> <span>Hủy</span>
+                                            </button>
+                                        }
+                                        else if (status == "Đã hủy")
+                                        {
+                                            <button onclick="viewReason('@item.MAPM.Trim()')"
+                                                    class="btn btn-light text-secondary btn-sm rounded-pill px-3 fw-bold d-flex align-items-center gap-2 border shadow-sm-hover"
+                                                    title="Xem lý do">
+                                                <i class="bi bi-info-circle-fill"></i> <span>Lý do</span>
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted small opacity-25 py-1 d-block" style="width: 70px;">&mdash;</span>
+                                        }
+
+                                        <a href="@Url.Action("Details", "PHIEUMUON_65134382", new { id = item.MAPM.Trim() })"
+                                           class="btn btn-icon-circle btn-light text-primary shadow-sm-hover"
+                                           title="Xem chi tiết">
+                                            <i class="bi bi-eye-fill"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (Model.Any())
+        {
+            <div class="card-footer bg-white border-0 py-3 text-end">
+                <small class="text-muted">Hiển thị <strong>@Model.Count()</strong> phiếu gần nhất</small>
+            </div>
+        }
+    </div>
+</div>
+
+@section scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        function studentCancel(id) {
+            Swal.fire({
+                title: 'Xác nhận hủy?',
+                text: "Phiếu " + id + " sẽ bị hủy. Vui lòng nhập lý do:",
+                icon: 'warning',
+                input: 'textarea',
+                inputPlaceholder: 'Ví dụ: Đổi lịch học, bận việc...',
+                showCancelButton: true,
+                confirmButtonColor: '#dc3545',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Hủy phiếu',
+                cancelButtonText: 'Đóng',
+                reverseButtons: true,
+                inputValidator: (value) => {
+                    if (!value) return 'Vui lòng nhập lý do để tiếp tục!';
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: '@Url.Action("HuyPhieu", "PHIEUMUON_65134382")',
+                        type: 'POST',
+                        data: { id: id, lyDo: result.value },
+                        success: function (res) {
+                            if (res.success) {
+                                Swal.fire({ title: 'Thành công', text: res.message, icon: 'success', timer: 1500, showConfirmButton: false }).then(() => location.reload());
+                            } else {
+                                Swal.fire('Lỗi', res.message, 'error');
+                            }
+                        }
+                    });
+                }
+            });
+        }
+
+        function viewReason(id) {
+            $.get('@Url.Action("GetLyDo", "PHIEUMUON_65134382")', { id: id }, function(data) {
+                Swal.fire({
+                    title: 'Thông tin phiếu',
+                    html: `<div class="p-3 bg-light rounded text-start border fs-6">${data}</div>`,
+                    icon: 'info',
+                    confirmButtonText: 'Đã hiểu',
+                    confirmButtonColor: '#64748b'
+                });
+            });
+        }
+    </script>
+}
+
+<style>
+    
+    .bg-light-subtle {
+        background-color: #f3f6f9;
+    }
+
+    .shadow-premium {
+        box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+    }
+
+    
+    .custom-table tbody tr {
+        transition: all 0.2s ease-in-out;
+    }
+
+        .custom-table tbody tr:hover {
+            background-color: #f8faff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            z-index: 1;
+            position: relative;
+        }
+
+    
+    .badge-soft-warning {
+        background-color: #fff8dd;
+        color: #b98900;
+    }
+
+    .badge-soft-primary {
+        background-color: #e1f0ff;
+        color: #0069d9;
+    }
+
+    .badge-soft-success {
+        background-color: #d1f7c4;
+        color: #0f5132;
+    }
+
+    .badge-soft-danger {
+        background-color: #ffe2e5;
+        color: #b02a37;
+    }
+
+    
+    .icon-square {
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+    }
+
+    .avatar-circle {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-icon-circle {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #e9ecef;
+    }
+
+    .shadow-sm-hover:hover {
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        transform: translateY(-1px);
+    }
+
+    
+    .animate-fade-in {
+        animation: fadeIn 0.6s ease-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>

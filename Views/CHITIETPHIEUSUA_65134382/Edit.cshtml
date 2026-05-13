@@ -1,0 +1,237 @@
+﻿@model QuanLyMuonTB_65134382.Models.CHITIETPHIEUSUA
+
+@{
+    ViewBag.Title = "Cập nhật bảo trì";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134382.cshtml";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<div class="container-fluid px-4 py-4 animate-fade-in text-start">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb custom-breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Trang chủ</a></li>
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "PHIEUSUA_65134382")">Phiếu sửa</a></li>
+            <li class="breadcrumb-item"><a href="@Url.Action("Index")">Chi tiết bảo trì</a></li>
+            <li class="breadcrumb-item active">Cập nhật thông tin</li>
+        </ol>
+    </nav>
+
+    <div class="card shadow-premium border-0 rounded-4 overflow-hidden bg-white mx-auto" style="max-width: 900px;">
+        <div class="card-header bg-white py-4 px-5 border-bottom border-light">
+            <h4 class="fw-800 text-dark mb-0 text-uppercase tracking-tight">
+                <i class="bi bi-pencil-square text-primary me-2"></i>Cập nhật thiết bị bảo trì
+            </h4>
+            <p class="text-muted small mb-0 mt-1">Thay đổi chi phí và nội dung hỏng hóc của thiết bị</p>
+        </div>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            @Html.HiddenFor(model => model.MAPS)
+            @Html.HiddenFor(model => model.MATB)
+
+            <div class="card-body p-5">
+                @Html.ValidationSummary(true, "", new { @class = "alert alert-danger border-0 rounded-4 small shadow-sm mb-4" })
+
+                <div class="row g-4 mb-5">
+                    <div class="col-md-6">
+                        <div class="info-readonly-box shadow-xs">
+                            <label class="modern-label">Mã Phiếu Bảo Trì</label>
+                            <div class="fw-800 text-primary fs-5 mt-1">#@Model.MAPS.Trim()</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-readonly-box shadow-xs border-info-soft">
+                            <label class="modern-label text-info">Thiết Bị Đang Sửa</label>
+                            <div class="fw-800 text-dark fs-5 mt-1">@Model.THIETBI.MADONGTB (@Model.MATB.Trim())</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label class="modern-label mb-2 ms-2">Ngày Nhận Dự Kiến</label>
+                        <div class="input-group input-modern-pill shadow-xs">
+                            <span class="input-group-text"><i class="bi bi-calendar-event text-primary"></i></span>
+                            @Html.TextBoxFor(model => model.NGAYNHANTHUANH, "{0:yyyy-MM-dd}", new { @class = "form-control border-0 bg-transparent", type = "date" })
+                        </div>
+                        @Html.ValidationMessageFor(model => model.NGAYNHANTHUANH, "", new { @class = "text-danger smaller mt-1 ms-2" })
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="modern-label mb-2 ms-2">Chi Phí Sửa Chữa (VNĐ)</label>
+                        <div class="input-group input-modern-pill shadow-xs">
+                            <span class="input-group-text"><i class="bi bi-cash-stack text-success"></i></span>
+                            @Html.EditorFor(model => model.CHIPHI, new { htmlAttributes = new { @class = "form-control border-0 bg-transparent fw-bold", placeholder = "Nhập chi phí..." } })
+                        </div>
+                        @Html.ValidationMessageFor(model => model.CHIPHI, "", new { @class = "text-danger smaller mt-1 ms-2" })
+                    </div>
+
+                    <div class="col-12">
+                        <label class="modern-label mb-2 ms-2">Mô Tả Tình Trạng & Nội dung xử lý</label>
+                        <div class="shadow-xs rounded-4 border bg-white overflow-hidden">
+                            @Html.TextAreaFor(model => model.MOTA, new { @class = "form-control border-0 p-4 bg-transparent", rows = "4", placeholder = "Ghi chú chi tiết về tình trạng máy..." })
+                        </div>
+                        @Html.ValidationMessageFor(model => model.MOTA, "", new { @class = "text-danger smaller mt-1 ms-2" })
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-center align-items-center gap-3 mt-5">
+                    <a href="@Url.Action("Index", new { maPhieu = Model.MAPS.Trim() })" class="btn btn-light-modern shadow-xs transition-all hover-lift">
+                        <i class="bi bi-arrow-left me-2"></i>QUAY LẠI
+                    </a>
+
+                    <button type="submit" class="btn btn-primary-modern shadow-blue transition-all hover-lift">
+                        <i class="bi bi-save2-fill me-2"></i> LƯU THÔNG TIN CẬP NHẬT
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    :root {
+        --primary-brand: #4f46e5;
+        --border-soft: #f1f5f9;
+        --bg-soft: #f8fafc;
+    }
+
+    body {
+        background-color: #f8fafc;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: #334155;
+    }
+
+    .fw-800 {
+        font-weight: 800;
+    }
+
+    .rounded-4 {
+        border-radius: 1rem !important;
+    }
+
+    
+    .custom-breadcrumb {
+        background: transparent;
+        padding: 0;
+    }
+
+        .custom-breadcrumb .breadcrumb-item a {
+            text-decoration: none;
+            color: #94a3b8;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .custom-breadcrumb .breadcrumb-item.active {
+            color: var(--primary-brand);
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .custom-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+            content: "›";
+            color: #cbd5e0;
+            font-size: 1.2rem;
+            line-height: 0.8;
+            vertical-align: middle;
+        }
+
+   
+    .info-readonly-box {
+        background: #fcfdfe;
+        border-left: 5px solid var(--primary-brand);
+        padding: 15px 20px;
+        border-radius: 12px;
+        border-top: 1px solid #f1f5f9;
+        border-right: 1px solid #f1f5f9;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .border-info-soft {
+        border-left-color: #0ea5e9;
+    }
+
+    .modern-label {
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        font-weight: 800;
+        letter-spacing: 0.8px;
+        color: #94a3b8;
+        display: block;
+    }
+
+    
+    .input-modern-pill {
+        border: 1.5px solid #e2e8f0;
+        border-radius: 50px;
+        overflow: hidden;
+        background: white;
+        padding: 5px 15px;
+        transition: 0.3s;
+    }
+
+        .input-modern-pill:focus-within {
+            border-color: var(--primary-brand);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1) !important;
+        }
+
+        .input-modern-pill .input-group-text {
+            background: transparent;
+            border: none;
+            font-size: 1.2rem;
+        }
+
+        .input-modern-pill .form-control:focus {
+            box-shadow: none;
+        }
+
+    
+    .btn-primary-modern {
+        background: var(--primary-brand);
+        color: white;
+        border: none;
+        padding: 14px 40px;
+        border-radius: 50px;
+        font-weight: 800;
+        font-size: 0.9rem;
+    }
+
+    .btn-light-modern {
+        background: #fff;
+        color: #64748b;
+        border: 1px solid #e2e8f0;
+        padding: 14px 30px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        text-decoration: none;
+    }
+
+    .shadow-premium {
+        box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+    }
+
+    .shadow-xs {
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
+    }
+
+    .shadow-blue {
+        box-shadow: 0 8px 15px rgba(79, 70, 229, 0.3);
+    }
+
+    .hover-lift:hover {
+        transform: translateY(-3px);
+    }
+
+    .transition-all {
+        transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .smaller {
+        font-size: 0.75rem;
+    }
+</style>

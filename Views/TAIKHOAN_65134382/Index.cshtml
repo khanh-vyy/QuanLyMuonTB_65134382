@@ -1,0 +1,306 @@
+﻿@using PagedList.Mvc;
+@model PagedList.IPagedList<QuanLyMuonTB_65134382.Models.TAIKHOAN>
+
+@{
+    ViewBag.Title = "Quản lý Tài khoản";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134382.cshtml";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<div class="container-fluid px-4 py-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb bg-white shadow-sm px-4 py-3 rounded-pill border-0">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")" class="text-decoration-none text-muted fw-medium">Trang Chủ</a></li>
+            <li class="breadcrumb-item active text-primary fw-bold" aria-current="page">Danh sách Tài khoản</li>
+        </ol>
+    </nav>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success border-0 rounded-4 shadow-sm mb-4 d-flex align-items-center">
+            <i class="bi bi-check-circle-fill me-2 fs-5"></i>
+            <span class="fw-bold small">@TempData["Success"]</span>
+        </div>
+    }
+
+    <div class="bg-white p-4 rounded-5 shadow-sm border-0 mb-4">
+        <div class="row align-items-center g-3">
+            <div class="col-xl-4 col-lg-12 text-start">
+                <div class="d-flex align-items-center">
+                    <div class="p-3 bg-primary-soft rounded-4 me-3 text-primary shadow-xs">
+                        <i class="bi bi-person-badge-fill fs-3"></i>
+                    </div>
+                    <div>
+                        <h4 class="fw-800 text-dark mb-0 text-uppercase tracking-tight">Quản Trị Tài Khoản</h4>
+                        <p class="text-muted small mb-0">Quản lý và phân quyền hệ thống</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-8 col-lg-12 text-end">
+                @using (Html.BeginForm("Index", "TAIKHOAN_65134382", FormMethod.Get, new { @class = "row g-2 justify-content-xl-end" }))
+                {
+                    <div class="col-md-5">
+                        <div class="input-group bg-light rounded-pill px-3 py-1 border-0 shadow-xs">
+                            <span class="input-group-text bg-transparent border-0 text-primary"><i class="bi bi-search"></i></span>
+                            <input type="text" name="searchString" value="@ViewBag.CurrentSearch" class="form-control bg-transparent border-0 fw-medium" placeholder="Tìm tài khoản, tên...">
+                        </div>
+                    </div>
+                    <div class="col-md-auto">
+                        <div class="d-flex gap-2 justify-content-end">
+                            <a href="@Url.Action("Index")" class="btn-refresh-tool shadow-xs" title="Làm mới"><i class="bi bi-arrow-counterclockwise"></i></a>
+                            <a href="@Url.Action("Create")" class="btn btn-primary rounded-pill px-4 shadow-blue fw-bold d-flex align-items-center">
+                                <i class="bi bi-plus-lg me-2"></i>THÊM MỚI
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-premium border-0 rounded-5 overflow-hidden bg-white mb-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 text-start">
+                <thead style="background-color: #f8fbff;">
+                    <tr>
+                        <th class="ps-4 py-4 modern-label text-primary">Tên đăng nhập</th>
+                        <th class="py-4 modern-label text-dark">Chủ sở hữu</th>
+                        <th class="py-4 modern-label text-dark">Phân quyền</th>
+                        <th class="py-4 modern-label text-center" style="width: 220px">Thao tác xử lý</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            string id = item.TENDANGNHAP?.Trim() ?? "";
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-primary-soft rounded-3 p-2 me-3 text-primary border border-primary border-opacity-10 shadow-xs">
+                                            <i class="bi bi-person-lock fs-5"></i>
+                                        </div>
+                                        <span class="fw-800 text-dark">@id</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="fw-bold text-dark">@(item.NHANVIEN != null ? item.NHANVIEN.TENNV : (item.SINHVIEN != null ? item.SINHVIEN.TENSV : "Hệ thống"))</div>
+                                    <small class="text-muted italic"><i class="bi bi-tag me-1 text-primary"></i>@(item.MANV ?? item.MASV ?? "N/A")</small>
+                                </td>
+                                <td>
+                                    @if (item.LOAITK == 1)
+                                    {<span class="badge-premium bg-danger-soft text-danger"><i class="bi bi-shield-lock-fill me-1"></i> ADMIN</span> }
+                                    else if (item.LOAITK == 2)
+                                    { <span class="badge-premium bg-primary-soft text-primary"><i class="bi bi-person-workspace me-1"></i> NHÂN VIÊN</span> }
+                                    else
+                                    { <span class="badge-premium bg-info-soft text-info"><i class="bi bi-mortarboard-fill me-1"></i> SINH VIÊN</span>}
+                                </td>
+                                <td class="text-center pe-3">
+                                    <div class="d-flex justify-content-center gap-3">
+                                        <a href="@Url.Action("Edit", new { id = id })" class="action-btn-circle btn-edit" title="Sửa"><i class="bi bi-pencil-square"></i></a>
+                                        <a href="@Url.Action("Details", new { id = id })" class="action-btn-circle btn-view" title="Xem"><i class="bi bi-eye-fill"></i></a>
+                                        <a href="@Url.Action("Delete", new { id = id })" class="action-btn-circle btn-delete" title="Xóa"><i class="bi bi-trash3-fill"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card-footer bg-white py-5 d-flex flex-column align-items-center border-0">
+            <div class="text-muted small fw-bold mb-4 text-uppercase tracking-wider">
+                Hiển thị trang <span class="text-primary fs-5">@Model.PageNumber</span> / @Model.PageCount
+            </div>
+            <div class="pagination-premium-container">
+                @Html.PagedListPager(Model, page => Url.Action("Index", new { page, searchString = ViewBag.CurrentSearch }),
+                new PagedListRenderOptions
+                {
+                    UlElementClasses = new[] { "pagination justify-content-center gap-2 mb-0" },
+                    LiElementClasses = new[] { "page-item-modern shadow-xs" },
+                    DisplayLinkToFirstPage = PagedListDisplayMode.Never,
+                    DisplayLinkToLastPage = PagedListDisplayMode.Never,
+                    MaximumPageNumbersToDisplay = 5
+                })
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f1f5f9;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .fw-800 {
+        font-weight: 800;
+    }
+
+    .rounded-5 {
+        border-radius: 1.5rem !important;
+    }
+
+    .shadow-premium {
+        box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    }
+
+    .shadow-xs {
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .shadow-blue {
+        box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.3);
+    }
+
+    .modern-label {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+    }
+
+    .badge-premium {
+        padding: 8px 14px;
+        font-weight: 800;
+        border-radius: 10px;
+        font-size: 0.7rem;
+        border: 1px solid currentColor;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .bg-danger-soft {
+        background-color: #fef2f2;
+        color: #dc2626;
+    }
+
+    .bg-primary-soft {
+        background-color: #eff6ff;
+        color: #2563eb;
+    }
+
+    .bg-info-soft {
+        background-color: #ecfeff;
+        color: #0891b2;
+    }
+
+    .action-btn-circle {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: all 0.25s ease;
+        background-color: #ffffff;
+        border: 1px solid #e2e8f0;
+        font-size: 1.1rem;
+    }
+
+    .btn-edit {
+        color: #2563eb !important;
+    }
+
+        .btn-edit:hover {
+            background-color: #2563eb;
+            color: white !important;
+            border-color: #2563eb;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+    .btn-view {
+        color: #0891b2 !important;
+    }
+
+        .btn-view:hover {
+            background-color: #0891b2;
+            color: white !important;
+            border-color: #0891b2;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(8, 145, 178, 0.2);
+        }
+
+    .btn-delete {
+        color: #dc2626 !important;
+    }
+
+        .btn-delete:hover {
+            background-color: #dc2626;
+            color: white !important;
+            border-color: #dc2626;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
+        }
+
+    .pagination-premium-container .pagination {
+        border: none;
+    }
+
+    .page-item-modern {
+        list-style: none;
+    }
+
+        .page-item-modern a, .page-item-modern span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px !important;
+            border: 1px solid #e2e8f0 !important;
+            background-color: white;
+            color: #475569;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+            .page-item-modern a:hover {
+                background-color: #f8fbff;
+                border-color: #3b82f6 !important;
+                color: #2563eb;
+                transform: translateY(-3px);
+                box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+            }
+
+        .page-item-modern.active span {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%) !important;
+            border-color: #1e40af !important;
+            color: white !important;
+            box-shadow: 0 8px 15px rgba(30, 64, 175, 0.25);
+            transform: scale(1.05);
+        }
+
+    .btn-refresh-tool {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #64748b;
+        transition: 0.3s;
+    }
+
+        .btn-refresh-tool:hover {
+            transform: rotate(-45deg);
+            color: #2563eb;
+        }
+
+    .table-hover tbody tr:hover {
+        background-color: #f8fbff !important;
+    }
+
+    .italic {
+        font-style: italic;
+    }
+</style>

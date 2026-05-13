@@ -1,0 +1,240 @@
+﻿@model QuanLyMuonTB_65134382.Models.LoginViewModel
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin_65134382.cshtml";
+    ViewBag.Title = "Bảng thống kê hệ thống";
+    string role = Session["UserRole"]?.ToString();
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+    :root {
+        --bg-blue: #dbeafe;
+        --icon-blue: #2563eb;
+        --bg-orange: #ffedd5;
+        --icon-orange: #ea580c;
+        --bg-green: #dcfce7;
+        --icon-green: #16a34a;
+        --bg-red: #fee2e2;
+        --icon-red: #dc2626;
+        --text-dark: #1e293b;
+    }
+
+    .notif-minimal {
+        position: fixed;
+        top: 90px;
+        right: 25px;
+        background: #ffffff;
+        color: var(--text-dark);
+        padding: 10px 22px;
+        border-radius: 50px;
+        display: none;
+        align-items: center;
+        font-weight: 600;
+        z-index: 10000;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e2e8f0;
+    }
+
+    .stat-title {
+        color: var(--text-dark);
+        font-weight: 800;
+        margin-bottom: 30px;
+        border-left: 6px solid var(--icon-blue);
+        padding-left: 15px;
+    }
+
+    .card-stat {
+        border: none;
+        border-radius: 24px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        height: 100%;
+        text-decoration: none !important;
+    }
+
+        .card-stat:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.1);
+        }
+
+    .icon-box {
+        width: 55px;
+        height: 55px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        background: rgba(255, 255, 255, 0.7);
+        margin-bottom: 15px;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 900;
+        color: var(--text-dark);
+        margin-bottom: 5px;
+    }
+
+    .stat-label {
+        color: #475569;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .view-more {
+        font-size: 0.8rem;
+        font-weight: 700;
+        opacity: 0.6;
+        display: flex;
+        align-items: center;
+        margin-top: 10px;
+    }
+</style>
+
+<div id="notification" class="notif-minimal">
+    <i class="bi bi-check-circle-fill text-success me-2"></i>
+    <span>Chào mừng @Session["UserFullName"] quay trở lại hệ thống!</span>
+</div>
+
+<div class="container-fluid py-4 px-4 animate-fade-in">
+
+
+    @if (role == "1" || role == "2")
+    {
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <h2 class="stat-title text-uppercase mb-0">Quản Trị & Bảo Trì</h2>
+            <span class="badge bg-white text-muted border px-3 py-2 rounded-pill fw-600">Hôm nay: @ViewBag.Today</span>
+        </div>
+        <div class="row">
+            <div class="col-xl-3 col-md-6 mb-4">
+                <a href="@Url.Action("Index", "PHIEUMUON_65134382")" class="card card-stat shadow-sm bg-primary bg-opacity-10 text-dark border-start border-primary border-4">
+                    <div class="card-body p-4">
+                        <div class="icon-box"><i class="bi bi-calendar-check-fill text-primary"></i></div>
+                        <div class="stat-number">@(ViewBag.PhieutodayCount ?? 0)</div>
+                        <div class="stat-label">Phiếu mượn mới</div>
+                        <div class="view-more text-primary">Xem danh sách <i class="bi bi-arrow-right ms-2"></i></div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-xl-3 col-md-6 mb-4">
+                <a href="@Url.Action("Index", "PHIEUMUON_65134382", new { status = "Chờ duyệt" })" class="card card-stat shadow-sm bg-warning bg-opacity-10 text-dark border-start border-warning border-4">
+                    <div class="card-body p-4">
+                        <div class="icon-box"><i class="bi bi-hourglass-split text-warning"></i></div>
+                        <div class="stat-number">@(ViewBag.PendingCount ?? 0)</div>
+                        <div class="stat-label">Yêu cầu chờ duyệt</div>
+                        <div class="view-more text-warning">Xử lý ngay <i class="bi bi-arrow-right ms-2"></i></div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-xl-3 col-md-6 mb-4">
+                <a href="@Url.Action("Index", "PHIEUSUA_65134382", new { status = "Đang sửa" })" class="card card-stat shadow-sm bg-info bg-opacity-10 text-dark border-start border-info border-4">
+                    <div class="card-body p-4">
+                        <div class="icon-box"><i class="bi bi-tools text-info"></i></div>
+                        <div class="stat-number">@(ViewBag.DangSuaCount ?? 0)</div>
+                        <div class="stat-label">Máy đang bảo trì</div>
+                        <div class="view-more text-info">Kiểm tra tiến độ <i class="bi bi-arrow-right ms-2"></i></div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-xl-3 col-md-6 mb-4">
+                <a href="@Url.Action("Index", "PHIEUSUA_65134382", new { status = "Chờ sửa" })" class="card card-stat shadow-sm bg-secondary bg-opacity-10 text-dark border-start border-secondary border-4">
+                    <div class="card-body p-4">
+                        <div class="icon-box"><i class="bi bi-pause-circle-fill text-secondary"></i></div>
+                        <div class="stat-number">@(ViewBag.ChoSuaCount ?? 0)</div>
+                        <div class="stat-label">Thiết bị chờ sửa</div>
+                        <div class="view-more text-secondary">Lập kế hoạch <i class="bi bi-arrow-right ms-2"></i></div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        if (role == "1") 
+        {
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <a href="@Url.Action("Index", "SINHVIEN_65134382")" class="card card-stat shadow-sm bg-success bg-opacity-10 text-dark h-100">
+                        <div class="card-body p-4">
+                            <div class="stat-number">@(ViewBag.SvCount ?? 0)</div>
+                            <div class="stat-label">Tổng sinh viên hệ thống</div>
+                            <div class="view-more text-success">Xem danh sách <i class="bi bi-arrow-right ms-2"></i></div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <a href="@Url.Action("Index", "PHIEUSUA_65134382", new { trangThai = "Đã xong" })" class="card card-stat shadow-sm bg-primary bg-opacity-10 text-dark h-100">
+                        <div class="card-body p-4">
+                            <div class="stat-number">@(string.Format("{0:N0}", ViewBag.TotalRepairCost ?? 0)) ₫</div>
+                            <div class="stat-label">Ngân sách đã chi sửa chữa</div>
+                            <div class="view-more text-primary">Xem chi tiết phiếu đã xong <i class="bi bi-arrow-right ms-2"></i></div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <a href="@Url.Action("Index", "PHIEUSUA_65134382", new { trangThai = "Đã hủy" })" class="card card-stat shadow-sm bg-danger bg-opacity-10 text-dark h-100">
+                        <div class="card-body p-4">
+                            <div class="stat-number">@(ViewBag.DaHuyCount ?? 0)</div>
+                            <div class="stat-label">Phiếu sửa đã hủy</div>
+                            <div class="view-more text-danger">Xem danh sách đã hủy <i class="bi bi-arrow-right ms-2"></i></div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        }
+    }
+
+    @if (role == "3")
+    {
+        <h2 class="stat-title text-uppercase">Góc học tập & Thiết bị</h2>
+
+        <div class="row">
+
+            <div class="col-lg-6 col-md-6 mb-4">
+                <a href="@Url.Action("LichSuMuon", "SINHVIEN_65134382")" class="card card-stat shadow-sm bg-info bg-opacity-10 text-dark h-100">
+                    <div class="card-body p-4">
+                        <div class="icon-box">
+                            <i class="bi bi-laptop text-info"></i>
+                        </div>
+                        <div class="stat-number">@(ViewBag.MyDeviceCount ?? 0)</div>
+                        <div class="stat-label">Đang mượn & Sử dụng</div>
+
+                        <div class="view-more text-info">
+                            Xem chi tiết <i class="bi bi-arrow-right ms-2"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-lg-6 col-md-6 mb-4">
+                <a href="@Url.Action("Index", "PHIEUMUON_65134382", new { status = "cho_duyet" })" class="text-decoration-none">
+                    <div class="card card-stat shadow-sm bg-warning bg-opacity-10 text-dark h-100">
+                        <div class="card-body p-4">
+                            <div class="icon-box">
+                                <i class="bi bi-hourglass-split text-warning"></i>
+                            </div>
+                            <div class="stat-number">@(ViewBag.MyPendingCount ?? 0)</div>
+                            <div class="stat-label">Phiếu chờ xác nhận</div>
+
+                            <div class="view-more text-warning">
+                                Xem trạng thái <i class="bi bi-arrow-right ms-2"></i>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    }
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $("#notification").css("display", "flex").hide().fadeIn(800);
+        setTimeout(function () {
+            $("#notification").fadeOut(800);
+        }, 4000);
+    });
+</script>

@@ -1,0 +1,166 @@
+﻿@model QuanLyMuonTB_65134382.Models.CHITIETPHIEUMUON
+
+@{
+    ViewBag.Title = "Xóa chi tiết phiếu mượn";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134382.cshtml";
+}
+
+<div class="container-fluid px-4 py-4 animate-fade-in">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb bg-white shadow-sm px-4 py-3 rounded-pill border-0">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")" class="text-decoration-none text-muted transition-all hover-blue"><i class="bi bi-house-door-fill me-1"></i> Trang chủ</a></li>
+            <li class="breadcrumb-item"><a href="@Url.Action("Index")" class="text-decoration-none text-muted transition-all hover-blue">Danh sách chi tiết</a></li>
+            <li class="breadcrumb-item active fw-bold text-danger" aria-current="page">Xác nhận xóa</li>
+        </ol>
+    </nav>
+
+    <div class="card shadow-premium border-0 rounded-5 overflow-hidden bg-white">
+        <div class="card-header bg-danger bg-opacity-10 py-4 px-4 border-bottom border-danger border-opacity-10">
+            <h5 class="mb-0 fw-bold text-danger d-flex align-items-center">
+                <span class="red-decorator me-3 shadow-danger"></span>
+                XÁC NHẬN XÓA CHI TIẾT PHIẾU MƯỢN
+            </h5>
+        </div>
+
+        <div class="card-body p-4 p-lg-5">
+            <div class="alert alert-warning border-0 rounded-4 shadow-sm mb-5 d-flex align-items-center p-4">
+                <i class="bi bi-exclamation-triangle-fill fs-2 me-3 text-warning"></i>
+                <div>
+                    <h6 class="fw-bold mb-1">Cảnh báo hành động!</h6>
+                    <p class="mb-0">Bạn có chắc chắn muốn xóa thiết bị này khỏi phiếu mượn? Hành động này không thể hoàn tác.</p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="info-item-card p-4 rounded-4 border border-light shadow-xs h-100">
+                        <label class="modern-label d-block mb-2 text-muted">Mã phiếu mượn</label>
+                        <div class="fw-bold fs-5 text-dark font-monospace">@Model.MAPM</div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="info-item-card p-4 rounded-4 border border-light shadow-xs h-100">
+                        <label class="modern-label d-block mb-2 text-muted">Thiết bị</label>
+                        <div class="d-flex align-items-center">
+                            @if (!string.IsNullOrEmpty(Model.THIETBI.HINHANH))
+                            {
+                                <img src="~/Images/@Model.THIETBI.HINHANH" class="rounded-3 me-3" style="width: 50px; height: 50px; object-fit: cover;" />
+                            }
+                            <div class="fw-bold text-primary">@Model.MATB</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="info-item-card p-4 rounded-4 border border-light shadow-xs h-100">
+                        <label class="modern-label d-block mb-2 text-muted">Ngày trả thực tế</label>
+                        <div class="fw-bold text-dark">
+                            <i class="bi bi-calendar-event me-2 text-primary"></i>
+                            @(Model.NGAYTRA.HasValue ? Model.NGAYTRA.Value.ToString("dd/MM/yyyy") : "Chưa trả máy")
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-5 border-light" />
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(model => model.MAPM)
+                @Html.HiddenFor(model => model.MATB)
+
+                <div class="d-flex gap-3 justify-content-end">
+                    <a href="@Url.Action("Index")" class="btn btn-light rounded-pill px-4 py-2 fw-bold text-secondary transition-all hover-lift">
+                        <i class="bi bi-arrow-left me-2"></i>HUỶ BỎ & QUAY LẠI
+                    </a>
+                    <button type="submit" class="btn btn-danger-modern px-5 rounded-pill py-2 fw-bold shadow-lg transition-all hover-lift">
+                        <i class="bi bi-trash3-fill me-2"></i>XÁC NHẬN XÓA VĨNH VIỄN
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .red-decorator {
+        width: 6px;
+        height: 24px;
+        background: #dc3545;
+        border-radius: 10px;
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    .shadow-danger {
+        box-shadow: 0 0 10px rgba(220, 53, 69, 0.3);
+    }
+
+    .shadow-premium {
+        box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    }
+
+    .rounded-5 {
+        border-radius: 1.5rem !important;
+    }
+
+    .shadow-xs {
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .modern-label {
+        font-size: 0.7rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05rem;
+    }
+
+    .info-item-card {
+        background-color: #fcfcfc;
+        transition: all 0.3s ease;
+    }
+
+        .info-item-card:hover {
+            background-color: #fff;
+            border-color: #dee2e6 !important;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05) !important;
+        }
+
+    .btn-danger-modern {
+        background: linear-gradient(135deg, #dc3545 0%, #b02a37 100%);
+        color: white;
+        border: none;
+    }
+
+        .btn-danger-modern:hover {
+            color: white;
+            filter: brightness(1.1);
+        }
+
+    .hover-lift:hover {
+        transform: translateY(-3px);
+    }
+
+    .transition-all {
+        transition: all 0.3s ease;
+    }
+
+    .animate-fade-in {
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>

@@ -1,0 +1,268 @@
+﻿@model QuanLyMuonTB_65134382.Models.TAIKHOAN
+
+@{
+    ViewBag.Title = "Cấp tài khoản mới";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134382.cshtml";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<div class="container-fluid px-4 py-5">
+    <nav aria-label="breadcrumb" class="mb-5">
+        <ol class="breadcrumb bg-white shadow-sm px-4 py-3 rounded-pill border-0">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index")" class="text-decoration-none text-muted fw-medium"><i class="bi bi-person-lock me-1"></i> Danh sách Tài khoản</a></li>
+            <li class="breadcrumb-item active text-primary fw-bold" aria-current="page">Tạo tài khoản hệ thống</li>
+        </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+        <div class="col-xl-7 col-lg-9">
+            <div class="card shadow-premium border-0 rounded-5 overflow-hidden bg-white">
+
+                <div class="card-header bg-gradient-royal py-5 text-white border-0 text-center position-relative">
+                    <div class="header-overlay"></div>
+                    <div class="position-relative z-index-1">
+                        <div class="icon-box-header mx-auto mb-3 shadow-lg">
+                            <i class="bi bi-person-plus-fill"></i>
+                        </div>
+                        <h2 class="fw-800 text-uppercase mb-1 tracking-tight">Cấp Tài Khoản</h2>
+                        <p class="mb-0 opacity-75 fw-medium small">Khởi tạo quyền truy cập hệ thống bằng văn bản</p>
+                    </div>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        if (!ViewData.ModelState.IsValid)
+                        {
+                            <div class="alert alert-danger border-0 rounded-4 shadow-sm mb-4">
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                <strong>Vui lòng kiểm tra lại:</strong>
+                                @Html.ValidationSummary(true, "", new { @class = "smaller mt-1" })
+                            </div>
+                        }
+
+                        <div class="row g-4">
+                            <div class="col-12 mb-2">
+                                <h6 class="text-primary fw-800 text-uppercase small tracking-wider"><i class="bi bi-shield-lock me-2"></i>Thông tin đăng nhập</h6>
+                                <hr class="mt-2 opacity-10">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="modern-label">Tên đăng nhập <span class="text-danger">*</span></label>
+                                <div class="input-group-custom">
+                                    <i class="bi bi-person text-primary ms-3"></i>
+                                    @Html.EditorFor(model => model.TENDANGNHAP, new { htmlAttributes = new { @class = "modern-input", placeholder = "Nhập username..." } })
+                                </div>
+                                @Html.ValidationMessageFor(model => model.TENDANGNHAP, "", new { @class = "text-danger smaller mt-2 d-block fw-bold" })
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="modern-label">Mật khẩu khởi tạo <span class="text-danger">*</span></label>
+                                <div class="input-group-custom">
+                                    <i class="bi bi-key text-primary ms-3"></i>
+                                    @Html.EditorFor(model => model.MATKHAU, new { htmlAttributes = new { @class = "modern-input", type = "password", placeholder = "••••••••" } })
+                                </div>
+                                @Html.ValidationMessageFor(model => model.MATKHAU, "", new { @class = "text-danger smaller mt-2 d-block fw-bold" })
+                            </div>
+
+                            <div class="col-md-12">
+                                <label class="modern-label">Phân quyền loại tài khoản <span class="text-danger">*</span></label>
+                                <div class="input-group-custom">
+                                    <i class="bi bi-layers text-primary ms-3"></i>
+                                    @Html.DropDownList("LOAITK", (IEnumerable<SelectListItem>)ViewBag.LOAITK_List, "-- Chọn vai trò hệ thống --", htmlAttributes: new { @class = "modern-input form-select border-0 shadow-none" })
+                                </div>
+                                @Html.ValidationMessageFor(model => model.LOAITK, "", new { @class = "text-danger smaller mt-2 d-block fw-bold" })
+                            </div>
+
+                            <div class="col-12 mb-2 mt-4">
+                                <h6 class="text-primary fw-800 text-uppercase small tracking-wider"><i class="bi bi-link-45deg me-2"></i>Liên kết chủ sở hữu</h6>
+                                <p class="text-muted smaller mb-0 italic">Gán định danh Nhân viên hoặc Sinh viên</p>
+                                <hr class="mt-2 opacity-10">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="modern-label">Liên kết Sinh viên</label>
+                                <div class="input-group-custom border-2 border-light">
+                                    <i class="bi bi-mortarboard text-primary ms-3"></i>
+                                    @Html.DropDownList("MASV", (IEnumerable<SelectListItem>)ViewBag.MASV, "-- Không liên kết --", htmlAttributes: new { @class = "modern-input form-select border-0 shadow-none" })
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="modern-label">Liên kết Nhân viên</label>
+                                <div class="input-group-custom border-2 border-light">
+                                    <i class="bi bi-person-badge text-primary ms-3"></i>
+                                    @Html.DropDownList("MANV", (IEnumerable<SelectListItem>)ViewBag.MANV, "-- Không liên kết --", htmlAttributes: new { @class = "modern-input form-select border-0 shadow-none" })
+                                </div>
+                            </div>
+
+                            <div class="col-12 mt-5 pt-4 border-top">
+                                <div class="d-flex justify-content-center gap-3">
+                                    <a href="@Url.Action("Index")" class="btn-modern btn-cancel-static">
+                                        <i class="bi bi-x-circle me-2"></i>HỦY BỎ
+                                    </a>
+
+                                    <button type="submit" class="btn-modern btn-save-static shadow-blue text-white border-0">
+                                        <i class="bi bi-check2-circle me-2"></i>LƯU TÀI KHOẢN
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+   
+    body {
+        background-color: #f1f5f9;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .fw-800 {
+        font-weight: 800;
+    }
+
+    .tracking-tight {
+        letter-spacing: -0.02em;
+    }
+
+    .rounded-5 {
+        border-radius: 2rem !important;
+    }
+
+    .shadow-premium {
+        box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    }
+
+    
+    .bg-gradient-royal {
+        background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+        position: relative;
+    }
+
+    .header-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+        background-size: 24px 24px;
+    }
+
+    .icon-box-header {
+        width: 70px;
+        height: 70px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.2rem;
+        border: 1px solid rgba(255,255,255,0.3);
+        backdrop-filter: blur(10px);
+    }
+
+    .modern-label {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        font-weight: 800;
+        color: #64748b;
+        margin-bottom: 8px;
+        display: block;
+        letter-spacing: 0.5px;
+    }
+
+    .input-group-custom {
+        display: flex;
+        align-items: center;
+        background: #fff;
+        border-radius: 1rem;
+        overflow: hidden;
+        border: 2px solid #e2e8f0;
+        transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+
+        .input-group-custom:focus-within {
+            border-color: #3b82f6;
+            box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.1);
+            transform: translateY(-2px);
+        }
+
+    .modern-input {
+        width: 100%;
+        border: none;
+        padding: 14px 15px;
+        background: transparent;
+        outline: none;
+        font-weight: 600;
+        color: #1e293b;
+        font-size: 0.95rem;
+    }
+
+    .form-select:focus {
+        box-shadow: none;
+        border: none;
+    }
+
+    .btn-modern {
+        padding: 14px 35px;
+        border-radius: 50px;
+        font-weight: 800;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        cursor: pointer;
+        text-decoration: none;
+        font-size: 0.85rem;
+        transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn-save-static {
+        background-color: #1e40af;
+        color: white;
+    }
+
+        .btn-save-static:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-1px);
+            color: white;
+        }
+
+        .btn-save-static:active {
+            transform: scale(0.95);
+        }
+
+    .shadow-blue {
+        box-shadow: 0 10px 20px -5px rgba(30, 64, 175, 0.3);
+    }
+
+    .btn-cancel-static {
+        background-color: #fff;
+        color: #64748b;
+        border: 1.5px solid #e2e8f0;
+    }
+
+        .btn-cancel-static:hover {
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+    .smaller {
+        font-size: 0.75rem;
+    }
+
+    .italic {
+        font-style: italic;
+    }
+
+    .tracking-wider {
+        letter-spacing: 1px;
+    }
+</style>

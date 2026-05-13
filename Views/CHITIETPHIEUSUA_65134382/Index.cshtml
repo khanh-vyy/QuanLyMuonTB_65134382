@@ -1,0 +1,331 @@
+﻿@using PagedList.Mvc;
+@* BƯỚC 1: SỬA MODEL TỪ PHIEUSUA THÀNH CHITIETPHIEUSUA ĐỂ HẾT LỖI SERVER ERROR *@
+@model PagedList.IPagedList<QuanLyMuonTB_65134382.Models.CHITIETPHIEUSUA>
+
+@{
+    ViewBag.Title = "Chi tiết Bảo trì";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134382.cshtml";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<div class="container-fluid px-4 py-4 animate-fade-in text-start">
+    <div class="row align-items-center mb-4 g-3">
+        <div class="col-md-7">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-2 custom-breadcrumb">
+                    <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")" class="text-decoration-none"><i class="bi bi-house-door"></i> Trang chủ</a></li>
+                    <li class="breadcrumb-item"><a href="@Url.Action("Index", "PHIEUSUA_65134382")" class="text-decoration-none">Phiếu sửa</a></li>
+                    <li class="breadcrumb-item active">Chi tiết bảo trì</li>
+                </ol>
+            </nav>
+            <h2 class="fw-800 text-dark mb-0 tracking-tight d-flex align-items-center">
+                <span class="blue-decorator-v2 me-3"></span>
+                Chi Tiết Thiết Bị Thuộc Phiếu: @(ViewBag.CurrentMaPhieu ?? "N/A")
+            </h2>
+        </div>
+        <div class="col-md-5 text-end">
+            <div class="d-inline-flex gap-3 align-items-center bg-white p-2 px-4 rounded-pill shadow-sm border border-light-subtle">
+                <div class="text-end">
+                    <div class="text-muted smaller fw-800 text-uppercase" style="font-size: 0.65rem;">Tổng chi phí phiếu</div>
+                    <div class="fw-800 text-danger fs-5">@(string.Format("{0:N0}", ViewBag.TotalCost ?? 0)) <small class="fs-6">₫</small></div>
+                </div>
+                <div class="vr opacity-10" style="height: 30px;"></div>
+                <a href="@Url.Action("Create", new { maPhieu = ViewBag.CurrentMaPhieu })" class="btn btn-primary rounded-pill px-4 fw-bold shadow-blue transition-all hover-lift">
+                    <i class="bi bi-plus-circle-fill me-2"></i>THÊM MÁY
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            @using (Html.BeginForm("Index", "CHITIETPHIEUSUA_65134382", FormMethod.Get, new { @id = "searchForm" }))
+            {
+                <input type="hidden" name="maPhieu" value="@ViewBag.CurrentMaPhieu" />
+                <div class="minimal-search-bar shadow-sm bg-white border border-light-subtle transition-all">
+                    <i class="bi bi-search ms-3 text-primary fw-bold"></i>
+                    <input type="text" name="searchString" value="@ViewBag.CurrentFilter"
+                           class="minimal-search-input"
+                           placeholder="Tìm kiếm theo mã máy, tên thiết bị hoặc mô tả hỏng..."
+                           autocomplete="off">
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="card border-0 rounded-4 shadow-premium overflow-hidden bg-white mb-4">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0 custom-table table-hover">
+                <thead class="bg-light-subtle">
+                    <tr>
+                        <th class="ps-4 py-4 modern-label" style="width: 150px">Mã Phiếu</th>
+                        <th class="py-4 modern-label">Thiết bị bảo trì</th>
+                        <th class="py-4 modern-label">Mô tả tình trạng</th>
+                        <th class="py-4 modern-label">Ngày nhận</th>
+                        <th class="py-4 modern-label text-end pe-5">Chi phí sửa</th>
+                        <th class="py-4 modern-label text-center" style="width: 180px">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            var maps = item.MAPS?.Trim() ?? "";
+                            var matb = item.MATB?.Trim() ?? "";
+                            <tr class="row-hover-effect border-bottom border-light-subtle">
+                                <td class="ps-4">
+                                    <span class="badge badge-id-premium">#@maps</span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="device-icon-box me-3">
+                                            <i class="bi bi-cpu text-primary"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-800 text-dark fs-6">@item.THIETBI.MADONGTB</div>
+                                            <small class="text-muted font-monospace fw-600">ID: @matb</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="mota-text-container italic fw-500" title="@item.MOTA">
+                                        <i class="bi bi-exclamation-triangle-fill text-warning me-1 small"></i> @item.MOTA
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="date-capsule fw-600">
+                                        @(item.NGAYNHANTHUANH.HasValue ? item.NGAYNHANTHUANH.Value.ToString("dd/MM/yyyy") : "---")
+                                    </span>
+                                </td>
+                                <td class="text-end pe-5">
+                                    <span class="fw-800 fs-6 text-danger">
+                                        @(string.Format("{0:N0}", item.CHIPHI ?? 0)) ₫
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <a href="@Url.Action("Edit", new { maps = maps, matb = matb })" class="action-soft-btn btn-s-edit" title="Sửa">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                        <a href="@Url.Action("Details", new { maps = maps, matb = matb })" class="action-soft-btn btn-s-info" title="Xem">
+                                            <i class="bi bi-eye-fill"></i>
+                                        </a>
+                                        <a href="@Url.Action("Delete", new { maps = maps, matb = matb })" class="action-soft-btn btn-s-danger" title="Xóa">
+                                            <i class="bi bi-trash3"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-5 text-muted italic">
+                                <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                                Không có dữ liệu thiết bị bảo trì cho phiếu này.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card-footer bg-white py-4 border-0">
+            <div class="d-flex justify-content-between align-items-center px-3">
+                <div class="small text-muted fw-600">
+                    Trang <span class="text-primary">@Model.PageNumber</span> / @Model.PageCount
+                </div>
+                @Html.PagedListPager(Model, page => Url.Action("Index", new
+                {
+                    page,
+                    searchString = ViewBag.CurrentFilter,
+                    maPhieu = ViewBag.CurrentMaPhieu 
+                }),
+                new PagedListRenderOptions
+                {
+                    UlElementClasses = new[] { "pagination pagination-sm justify-content-end mb-0 gap-1" },
+                    LiElementClasses = new[] { "page-item" },
+                    LinkToPreviousPageFormat = "<i class='bi bi-chevron-left'></i>",
+                    LinkToNextPageFormat = "<i class='bi bi-chevron-right'></i>"
+                })
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --primary-brand: #4f46e5;
+        --text-main: #1e293b;
+    }
+
+    body {
+        background-color: #f8fafc;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .fw-800 {
+        font-weight: 800;
+    }
+
+    .fw-600 {
+        font-weight: 600;
+    }
+
+    .fw-500 {
+        font-weight: 500;
+    }
+
+    .blue-decorator-v2 {
+        width: 6px;
+        height: 28px;
+        background: linear-gradient(to bottom, #4f46e5, #06b6d4);
+        border-radius: 10px;
+        display: inline-block;
+    }
+
+    .minimal-search-bar {
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        padding: 4px;
+        transition: all 0.3s;
+    }
+
+        .minimal-search-bar:focus-within {
+            border-color: var(--primary-brand) !important;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1) !important;
+        }
+
+    .minimal-search-input {
+        border: none;
+        width: 100%;
+        padding: 12px 15px;
+        outline: none;
+        background: transparent;
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    .modern-label {
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        font-weight: 800;
+        color: #64748b;
+        letter-spacing: 1px;
+    }
+
+    .badge-id-premium {
+        background: #f1f5f9;
+        color: #475569;
+        font-weight: 800;
+        padding: 6px 12px;
+        border-radius: 10px;
+        font-size: 0.75rem;
+        border: 1px solid #e2e8f0;
+    }
+
+    .device-icon-box {
+        width: 40px;
+        height: 40px;
+        background: #eff6ff;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+    }
+
+    .mota-text-container {
+        font-size: 0.9rem;
+        color: #64748b;
+        max-width: 280px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .date-capsule {
+        background: #f8fafc;
+        padding: 5px 12px;
+        border-radius: 50px;
+        border: 1px solid #f1f5f9;
+        font-size: 0.85rem;
+        color: #1e293b;
+    }
+
+    .action-soft-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.2s;
+    }
+
+    .btn-s-edit {
+        background: #eef2ff;
+        color: #4f46e5;
+    }
+
+    .btn-s-info {
+        background: #f0f9ff;
+        color: #0ea5e9;
+    }
+
+    .btn-s-danger {
+        background: #fff1f2;
+        color: #f43f5e;
+    }
+
+    .action-soft-btn:hover {
+        transform: translateY(-3px);
+        filter: brightness(0.95);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .shadow-premium {
+        box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+    }
+
+    .shadow-blue {
+        box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.4);
+    }
+
+    .hover-lift:hover {
+        transform: translateY(-2px);
+    }
+
+    .italic {
+        font-style: italic;
+    }
+
+    .page-item .page-link {
+        border: none;
+        border-radius: 8px !important;
+        padding: 8px 14px;
+        font-weight: 700;
+        color: #64748b;
+        margin: 0 2px;
+    }
+
+    .page-item.active .page-link {
+        background: var(--primary-brand);
+        color: white;
+    }
+</style>
+
+<script>
+    const searchInput = document.querySelector('.minimal-search-input');
+    const searchForm = document.getElementById('searchForm');
+    let typingTimer;
+    searchInput.addEventListener('input', () => {
+        clearTimeout(typingTimer);
+        typingTimer = setTimeout(() => { searchForm.submit(); }, 800);
+    });
+</script>

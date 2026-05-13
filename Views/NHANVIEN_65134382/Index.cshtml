@@ -1,0 +1,116 @@
+﻿@using PagedList.Mvc;
+@model PagedList.IPagedList<QuanLyMuonTB_65134382.Models.NHANVIEN>
+
+@{
+    ViewBag.Title = "Quản lý nhân viên";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134382.cshtml";
+}
+
+<div class="container-fluid px-4 py-3">
+    <div class="card shadow-sm border-0 mb-4 rounded-3 overflow-hidden">
+        <div class="card-body p-3 bg-white">
+            @using (Html.BeginForm("Index", "NHANVIEN_65134382", FormMethod.Get, new { @class = "row g-3 align-items-center" }))
+            {
+                <div class="col-lg-4 col-md-6">
+                    <div class="input-group border rounded-pill overflow-hidden bg-light shadow-sm">
+                        <span class="input-group-text bg-transparent border-0 ps-3">
+                            <i class="bi bi-search text-primary fw-bold"></i>
+                        </span>
+                        <input type="text" name="searchString" class="form-control border-0 bg-transparent py-2"
+                               placeholder="Tìm tên hoặc mã nhân viên..." value="@Request.QueryString["searchString"]">
+                        <button class="btn btn-primary px-4 fw-bold shadow-sm" type="submit">Tìm kiếm</button>
+                    </div>
+                </div>
+
+                <div class="col-lg-8 col-md-6 text-lg-end">
+                    <a href="@Url.Action("Create")" class="btn btn-primary rounded-pill px-4 shadow fw-bold py-2 transition-all hover-lift">
+                        <i class="bi bi-person-plus-fill me-2"></i>Thêm nhân viên mới
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="card shadow border-0 rounded-4 overflow-hidden">
+        <div class="card-body p-0">
+            <div class="table-responsive" id="employeeTab">
+                @Html.Partial("PartialNV_65134382", Model)
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    
+    .rounded-4 {
+        border-radius: 1.25rem !important;
+    }
+
+    .smaller {
+        font-size: 0.75rem;
+    }
+
+    .transition-all {
+        transition: all 0.3s ease;
+    }
+
+    .hover-lift:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05) !important;
+    }
+
+    
+    .pagination-custom {
+        display: flex !important;
+        list-style: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: 1px solid #dee2e6 !important;
+        border-radius: 10px !important;
+        overflow: hidden !important;
+        background-color: #fff !important;
+    }
+
+        .pagination-custom .page-item {
+            border-right: 1px solid #dee2e6 !important;
+        }
+
+            .pagination-custom .page-item:last-child {
+                border-right: none !important;
+            }
+
+            .pagination-custom .page-item a,
+            .pagination-custom .page-item span {
+                display: block !important;
+                padding: 10px 18px !important;
+                color: #495057 !important;
+                text-decoration: none !important; 
+                border: none !important;
+                font-weight: 600 !important;
+            }
+
+            .pagination-custom .page-item.active a,
+            .pagination-custom .page-item.active span {
+                background-color: #0d6efd !important;
+                color: white !important;
+            }
+
+            .pagination-custom .page-item:not(.active) a:hover {
+                background-color: #f1f3f5 !important;
+                color: #0d6efd !important;
+            }
+</style>
+
+@* Thông báo hành động thành công/thất bại *@
+@if (TempData["Action"] != null)
+{
+    <script>
+        alert("@TempData["Action"]");
+    </script>
+}
+@if (TempData["Error"] != null)
+{
+    <script>
+        alert("@TempData["Error"]");
+    </script>
+}

@@ -1,0 +1,112 @@
+﻿@model QuanLyMuonTB_65134382.Models.DONGTHIETBI
+
+@{
+    ViewBag.Title = "Xác nhận xóa dòng thiết bị";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134382.cshtml";
+}
+
+<div class="container-fluid px-4 py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">               
+                <div class="card-header bg-danger bg-gradient py-3 text-white">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i> XÁC NHẬN XÓA DÒNG THIẾT BỊ
+                    </h5>
+                </div>
+
+                <div class="card-body p-lg-5">
+                    <div class="alert alert-warning border-0 shadow-sm rounded-3 d-flex align-items-center p-4 mb-4">
+                        <i class="bi bi-shield-fill-exclamation fs-1 me-3 text-warning"></i>
+                        <div>
+                            <h5 class="alert-heading fw-bold mb-1">Bạn có chắc chắn muốn xóa không?</h5>
+                            <p class="mb-0 text-dark">Hành động này sẽ xóa dòng thiết bị <strong>@Model.TENDONGTB</strong>. Nếu có các thiết bị cụ thể thuộc dòng này, việc xóa có thể thất bại do ràng buộc dữ liệu.</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mt-2">
+                        <div class="col-md-5 text-center border-end">
+                            <label class="text-muted small text-uppercase fw-bold mb-3 d-block">Hình ảnh minh họa</label>
+                            <div class="p-2 border rounded-4 bg-light shadow-sm d-inline-block">
+                                @if (!string.IsNullOrEmpty(Model.HINHANH))
+                                {
+                                    <img src="~/Images/@Model.HINHANH" class="img-fluid rounded-3" style="max-height: 200px; object-fit: contain;" alt="Device Image" />
+                                }
+                                else
+                                {
+                                    <img src="https://via.placeholder.com/300x200?text=No+Image" class="img-fluid rounded-3" style="max-height: 200px;" alt="No Image" />
+                                }
+                            </div>
+                        </div>
+
+                        <div class="col-md-7 ps-md-4">
+                            <label class="text-muted small text-uppercase fw-bold mb-3 d-block">Thông tin chi tiết</label>
+
+                            <div class="mb-3">
+                                <span class="text-secondary smaller">Mã dòng thiết bị:</span>
+                                <p class="fw-bold text-dark fs-5 mb-0">@Model.MADONGTB.Trim()</p>
+                            </div>
+
+                            <div class="mb-3">
+                                <span class="text-secondary smaller">Tên dòng thiết bị:</span>
+                                <p class="fw-bold text-primary fs-5 mb-0">@Model.TENDONGTB</p>
+                            </div>
+
+                            <div class="mb-3">
+                                <span class="text-secondary smaller">Số lượng hiện có:</span>
+                                <p class="fw-bold text-dark mb-0">@Model.SOLUONG thiết bị</p>
+                            </div>
+
+                            <div>
+                                <span class="text-secondary smaller">Mô tả:</span>
+                                <p class="text-muted small italic">@(string.IsNullOrEmpty(Model.MOTA) ? "Không có mô tả" : Model.MOTA)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-5 opacity-25" />
+
+                    @using (Html.BeginForm("Delete", "DONGTHIETBI_65134382", new { id = Model.MADONGTB.Trim() }, FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <div class="d-flex justify-content-center gap-3">
+                            <a href="@Url.Action("Index")" class="btn btn-light border btn-lg px-5 rounded-pill shadow-sm text-secondary fw-bold transition-all hover-lift">
+                                <i class="bi bi-arrow-left me-2"></i> HỦY BỎ
+                            </a>
+                            <button type="submit" class="btn btn-danger btn-lg px-5 shadow-lg rounded-pill fw-bold transition-all hover-lift">
+                                <i class="bi bi-trash3-fill me-2"></i> XÓA VĨNH VIỄN
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .rounded-4 {
+        border-radius: 1.25rem !important;
+    }
+
+    .smaller {
+        font-size: 0.8rem;
+    }
+
+    .italic {
+        font-style: italic;
+    }
+
+    .transition-all {
+        transition: all 0.3s ease;
+    }
+
+    .hover-lift:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+    }
+
+    .bg-danger.bg-gradient {
+        background: linear-gradient(135deg, #dc3545 0%, #a71d2a 100%) !important;
+    }
+</style>

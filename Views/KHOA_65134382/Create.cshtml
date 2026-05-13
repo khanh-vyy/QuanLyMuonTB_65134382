@@ -1,0 +1,220 @@
+﻿@model QuanLyMuonTB_65134382.Models.KHOA
+
+@{
+    ViewBag.Title = "Thêm mới Khoa";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134382.cshtml";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<div class="container-fluid px-4 py-5 animate-fade-in">
+    <nav aria-label="breadcrumb" class="mb-5">
+        <ol class="breadcrumb bg-white shadow-sm px-4 py-3 rounded-pill border-0">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index")" class="text-decoration-none text-muted fw-medium"><i class="bi bi-building me-1"></i> Danh sách Khoa</a></li>
+            <li class="breadcrumb-item active text-primary fw-bold" aria-current="page">Thêm mới</li>
+        </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+        <div class="col-xl-6 col-lg-8">
+            <div class="card shadow-premium border-0 rounded-5 overflow-hidden bg-white">
+
+                <div class="card-header bg-gradient-royal py-5 text-white border-0 text-center position-relative">
+                    <div class="header-overlay"></div>
+                    <div class="position-relative z-index-1">
+                        <h2 class="fw-800 text-uppercase mb-2 tracking-tight">Thêm Mới Khoa</h2>
+                        <p class="mb-0 opacity-75 fw-medium small">Nhập thông tin đơn vị quản lý chuyên môn</p>
+                    </div>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    @using (Html.BeginForm("Create", "KHOA_65134382", FormMethod.Post, new { @id = "createForm" }))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="row g-4">
+                            <div class="col-12">
+                                <label class="modern-label">Mã Khoa <span class="text-danger">*</span></label>
+                                <div class="input-group-custom border-2 border-light">
+                                    <i class="bi bi-key-fill text-primary ms-3"></i>
+                                    @Html.EditorFor(model => model.MAKHOA, new { htmlAttributes = new { @class = "modern-input", placeholder = "Ví dụ: K01, CNTT..." } })
+                                </div>
+                                @Html.ValidationMessageFor(model => model.MAKHOA, "", new { @class = "text-danger smaller mt-2 d-block fw-bold" })
+                            </div>
+
+                            <div class="col-12">
+                                <label class="modern-label">Tên đầy đủ của Khoa <span class="text-danger">*</span></label>
+                                <div class="input-group-custom border-2 border-light">
+                                    <i class="bi bi-card-text text-primary ms-3"></i>
+                                    @Html.EditorFor(model => model.TENKHOA, new { htmlAttributes = new { @class = "modern-input", placeholder = "Ví dụ: Công nghệ thông tin..." } })
+                                </div>
+                                @Html.ValidationMessageFor(model => model.TENKHOA, "", new { @class = "text-danger smaller mt-2 d-block fw-bold" })
+                            </div>
+
+                            <div class="col-12 mt-5 pt-4 border-top">
+                                <div class="d-flex justify-content-center gap-3">
+                                    <a href="@Url.Action("Index")" class="btn-modern btn-cancel">
+                                        <i class="bi bi-arrow-left me-2"></i>QUAY LẠI
+                                    </a>
+
+                                    <button type="submit" class="btn-modern btn-save shadow-blue text-white border-0">
+                                        <i class="bi bi-plus-circle-fill me-2"></i>LƯU THÔNG TIN
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="text-center mt-4 text-muted smaller italic">
+                <i class="bi bi-info-circle me-1"></i> Vui lòng kiểm tra kỹ Mã Khoa trước khi lưu vì không thể thay đổi sau này.
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    
+    body {
+        background-color: #f1f5f9;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: #1e293b;
+    }
+
+    .fw-800 {
+        font-weight: 800;
+    }
+
+    .tracking-tight {
+        letter-spacing: -0.02em;
+    }
+
+    .rounded-5 {
+        border-radius: 2rem !important;
+    }
+
+    .shadow-premium {
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02) !important;
+    }
+
+    .bg-gradient-royal {
+        background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+    }
+
+    .header-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+        background-size: 20px 20px;
+    }
+
+    .modern-label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        font-weight: 800;
+        color: #94a3b8;
+        margin-bottom: 10px;
+        display: block;
+        letter-spacing: 0.5px;
+    }
+
+    .input-group-custom {
+        display: flex;
+        align-items: center;
+        background: #fff;
+        border-radius: 1.25rem;
+        overflow: hidden;
+        transition: all 0.25s ease;
+        border: 2px solid #f1f5f9;
+    }
+
+        .input-group-custom:focus-within {
+            border-color: #3b82f6 !important;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1) !important;
+            transform: translateY(-2px);
+            background: #fff;
+        }
+
+    .modern-input {
+        width: 100%;
+        border: none;
+        padding: 16px 15px;
+        background: transparent;
+        outline: none;
+        font-weight: 600;
+        color: #1e293b;
+        font-size: 1rem;
+    }
+
+    .btn-modern {
+        padding: 16px 40px;
+        border-radius: 50px;
+        font-weight: 800;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        transition: all 0.15s ease;
+        cursor: pointer;
+        text-decoration: none;
+        font-size: 0.9rem;
+        letter-spacing: 0.5px;
+    }
+
+    .btn-save {
+        background: #1e40af;
+    }
+
+        .btn-save:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(30, 64, 175, 0.3);
+        }
+
+        .btn-save:active {
+            transform: scale(0.94);
+        }
+
+    .btn-cancel {
+        background: #fff;
+        color: #64748b;
+        border: 1.5px solid #e2e8f0;
+    }
+
+        .btn-cancel:hover {
+            background: #f8fafc;
+            color: #1e293b;
+            border-color: #cbd5e1;
+        }
+
+        .btn-cancel:active {
+            transform: scale(0.94);
+        }
+
+    .italic {
+        font-style: italic;
+    }
+
+    .smaller {
+        font-size: 0.75rem;
+    }
+
+    .animate-fade-in {
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>

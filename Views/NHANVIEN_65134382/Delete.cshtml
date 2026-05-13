@@ -1,0 +1,181 @@
+﻿@model QuanLyMuonTB_65134382.Models.NHANVIEN
+@{
+    ViewBag.Title = "Xác nhận xóa nhân viên";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134382.cshtml";
+}
+
+@section naviheader{
+    <div class="header-divider"></div>
+    <div class="container-fluid">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mt-2">
+                <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Trang chủ</a></li>
+                <li class="breadcrumb-item"><a href="@Url.Action("Index", "NHANVIEN_65134382")">Danh sách nhân viên</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Xác nhận xóa</li>
+            </ol>
+        </nav>
+    </div>
+}
+
+<div class="container-fluid px-4 py-5">
+    <div class="row justify-content-center">
+        <div class="col-xl-7 col-lg-9">
+            <div class="card shadow-2xl border-0 rounded-5 overflow-hidden border-top-danger">
+                <div class="card-header bg-white py-4 border-0 text-center">
+                    <div class="delete-icon-wrapper mb-3">
+                        <i class="bi bi-trash3 text-danger display-4"></i>
+                    </div>
+                    <h3 class="fw-bolder text-dark mb-1">Xác nhận xóa hồ sơ</h3>
+                    <p class="text-muted mb-0">Hành động này sẽ xóa vĩnh viễn thông tin nhân viên khỏi hệ thống.</p>
+                </div>
+
+                <div class="card-body px-lg-5 pb-5">
+                    <div class="alert alert-danger-custom d-flex align-items-center mb-5 p-4 rounded-4">
+                        <i class="bi bi-exclamation-octagon-fill fs-2 me-3"></i>
+                        <div>
+                            <strong class="d-block mb-1">Lưu ý quan trọng:</strong>
+                            Tài khoản <strong>@Model.MANV.Trim()</strong> và toàn bộ dữ liệu cá nhân sẽ bị hủy bỏ hoàn toàn.
+                        </div>
+                    </div>
+
+                    <div class="profile-card-delete p-4 rounded-4 mb-5 shadow-sm border">
+                        <div class="row align-items-center">
+                            <div class="col-md-3 text-center mb-3 mb-md-0">
+                                @{
+                                    var imgFileName = string.IsNullOrEmpty(Model.HINHANH) ? "no_avatar.jpg" : Model.HINHANH;
+                                    var imgPath = Url.Content("~/Images/" + imgFileName) + "?v=" + DateTime.Now.Ticks;
+                                }
+                                <img src="@imgPath"
+                                     class="rounded-circle border border-4 border-white shadow-lg profile-img-preview"
+                                     alt="Avatar"
+                                     onerror="this.src='https://ui-avatars.com/api/?name=@(Server.UrlEncode(Model.TENNV))&background=f8d7da&color=dc3545&bold=true';">
+                            </div>
+                            <div class="col-md-9 border-start-md">
+                                <div class="ms-md-3">
+                                    <span class="badge bg-danger-soft text-danger mb-2 px-3 py-2 rounded-pill">Mã nhân viên: @Model.MANV.Trim()</span>
+                                    <h4 class="fw-bold text-dark mb-3">@Model.TENNV</h4>
+
+                                    <div class="row g-3">
+                                        <div class="col-sm-6">
+                                            <div class="d-flex align-items-center">
+                                                <i class="bi bi-telephone-fill text-muted me-2"></i>
+                                                <span class="text-secondary small">@Model.SDT</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="d-flex align-items-center">
+                                                <i class="bi bi-envelope-fill text-muted me-2"></i>
+                                                <span class="text-secondary small">@Model.EMAIL</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @using (Html.BeginForm("Delete", "NHANVIEN_65134382", new { id = Model.MANV.Trim() }, FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <div class="row g-3 justify-content-center">
+                            <div class="col-sm-5 order-2 order-sm-1">
+                                <a href="@Url.Action("Index")" class="btn btn-light-custom w-100 py-3 rounded-pill fw-bold transition-all shadow-sm">
+                                    <i class="bi bi-x-circle me-2"></i> HỦY BỎ
+                                </a>
+                            </div>
+                            <div class="col-sm-5 order-1 order-sm-2">
+                                <button type="submit" class="btn btn-danger-custom w-100 py-3 rounded-pill fw-bold transition-all shadow-lg">
+                                    <i class="bi bi-trash3-fill me-2"></i> XÁC NHẬN XÓA
+                                </button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    
+    .rounded-5 {
+        border-radius: 1.5rem !important;
+    }
+
+    .shadow-2xl {
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+    }
+
+    .border-top-danger {
+        border-top: 5px solid #dc3545 !important;
+    }
+
+    .delete-icon-wrapper {
+        width: 80px;
+        height: 80px;
+        background: #fff5f5;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: -10px;
+    }
+
+    .alert-danger-custom {
+        background-color: #fff5f5;
+        border: 1px solid #feb2b2;
+        color: #9b2c2c;
+    }
+
+    .profile-card-delete {
+        background: rgba(248, 249, 250, 0.5);
+        backdrop-filter: blur(10px);
+    }
+
+    .profile-img-preview {
+        width: 110px;
+        height: 110px;
+        object-fit: cover;
+    }
+
+    .bg-danger-soft {
+        background-color: #fee2e2;
+    }
+
+    .smaller {
+        font-size: 0.85rem;
+    }
+
+    .btn-danger-custom {
+        background-image: linear-gradient(135deg, #f56565 0%, #dc3545 100%);
+        border: none;
+        color: white;
+    }
+
+        .btn-danger-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(220, 53, 69, 0.4);
+            color: white;
+        }
+
+    .btn-light-custom {
+        background-color: #f7fafc;
+        border: 1px solid #e2e8f0;
+        color: #4a5568;
+    }
+
+        .btn-light-custom:hover {
+            background-color: #edf2f7;
+            transform: translateY(-2px);
+        }
+
+    .transition-all {
+        transition: all 0.3s ease;
+    }
+
+    @@media (min-width: 768px) {
+        .border-start-md {
+            border-left: 1px solid #e2e8f0 !important;
+        }
+    }
+</style>

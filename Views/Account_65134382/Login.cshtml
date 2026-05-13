@@ -1,0 +1,142 @@
+﻿@model QuanLyMuonTB_65134382.Models.LoginViewModel
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>Đăng nhập NTU</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            background: #f0f2f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        .logo-img {
+            max-width: 100px;
+            margin-bottom: 20px;
+            height: auto;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .input-group-custom {
+            display: flex;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+            background: #f1f2f6;
+        }
+
+        .icon-box {
+            background: #dcdde1;
+            width: 50px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #57606f;
+        }
+
+        .form-control-custom {
+            border: none;
+            background: transparent;
+            flex: 1;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+            .form-control-custom:focus {
+                outline: none;
+                background: #e8eaed;
+            }
+
+        .btn-login {
+            background: #4834d4;
+            color: white;
+            width: 100%;
+            height: 45px;
+            border: none;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: 0.3s;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+            .btn-login:hover {
+                background: #3c2bb3;
+                box-shadow: 0 4px 8px rgba(72, 52, 212, 0.3);
+            }
+
+        .forgot-link {
+            display: block;
+            margin-top: 20px;
+            color: #4834d4;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+            .forgot-link:hover {
+                text-decoration: underline;
+            }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <img src="@Url.Content("~/Images/NTU.png")" alt="Logo NTU" class="logo-img">
+
+        <div class="title">HỆ THỐNG QUẢN LÝ<br>MƯỢN THIẾT BỊ ĐIỆN TỬ</div>
+        <p class="mb-4 text-muted small text-uppercase fw-bold">Trường Đại học Nha Trang</p>
+
+        @using (Html.BeginForm("Login", "Account_65134382", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger py-2 small">@ViewBag.Error</div>
+            }
+
+            <div class="input-group-custom shadow-sm">
+                <div class="icon-box"><i class="bi bi-person-fill"></i></div>
+                @Html.TextBoxFor(m => m.TenDangNhap, new { @class = "form-control-custom", placeholder = "Mã số (NV/SV)", required = "required" })
+            </div>
+
+            <div class="input-group-custom shadow-sm">
+                <div class="icon-box"><i class="bi bi-lock-fill"></i></div>
+                @Html.PasswordFor(m => m.MatKhau, new { @class = "form-control-custom", placeholder = "Mật khẩu", required = "required" })
+            </div>
+
+            <button type="submit" class="btn btn-login shadow">Đăng nhập</button>
+
+            <a href="@Url.Action("ForgotPassword", "Account_65134382")" class="forgot-link">
+                <i class="bi bi-question-circle me-1"></i>Bạn quên mật khẩu?
+            </a>
+        }
+    </div>
+</body>
+</html>

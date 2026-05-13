@@ -1,0 +1,249 @@
+﻿@model QuanLyMuonTB_65134382.Models.PHONG
+
+@{
+    ViewBag.Title = "Chỉnh sửa Phòng";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134382.cshtml";
+    string maphong = Model.MAP?.Trim() ?? "";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<div class="container-fluid px-4 py-5 animate-fade-in">
+   
+    <nav aria-label="breadcrumb" class="mb-5">
+        <ol class="breadcrumb bg-white shadow-sm px-4 py-3 rounded-pill border-0">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index")" class="text-decoration-none text-muted fw-medium"><i class="bi bi-door-open me-1"></i> Danh sách Phòng</a></li>
+            <li class="breadcrumb-item active text-primary fw-bold" aria-current="page">Cập nhật thông tin #@maphong</li>
+        </ol>
+    </nav>
+
+
+    <div class="row justify-content-center">
+        <div class="col-xl-6 col-lg-8">
+            <div class="card shadow-premium border-0 rounded-5 overflow-hidden bg-white">
+
+                <div class="card-header bg-gradient-royal py-5 text-white border-0 text-center position-relative">
+                    <div class="header-overlay"></div>
+                    <div class="position-relative z-index-1">
+                        <h2 class="fw-800 text-uppercase mb-2 tracking-tight">Chỉnh Sửa Phòng</h2>
+                        <p class="mb-0 opacity-75 fw-medium small">Cập nhật thông số và trạng thái không gian</p>
+                    </div>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    @using (Html.BeginForm("Edit", "PHONG_65134382", new { id = maphong }, FormMethod.Post, new { @id = "editForm" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger mb-4 p-3 bg-danger-subtle rounded-3" })
+
+                        @Html.HiddenFor(model => model.MAP)
+
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label class="modern-label">Mã Phòng (Cố định)</label>
+                                <div class="input-group-custom bg-soft-light border-0 shadow-none">
+                                    <i class="bi bi-key-fill text-primary ms-3"></i>
+                                    <input type="text" class="modern-input fw-bold text-muted" value="@maphong" readonly />
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="modern-label">Loại Phòng</label>
+                                <div class="input-group-custom border-2 border-light">
+                                    <i class="bi bi-tag-fill text-primary ms-3"></i>
+                                    @Html.EditorFor(model => model.LOAIPHONG, new { htmlAttributes = new { @class = "modern-input", placeholder = "VD: Lý thuyết" } })
+                                </div>
+                                @Html.ValidationMessageFor(model => model.LOAIPHONG, "", new { @class = "text-danger smaller mt-2 d-block fw-bold" })
+                            </div>
+
+                            <div class="col-12">
+                                <label class="modern-label">Tên đầy đủ của Phòng <span class="text-danger">*</span></label>
+                                <div class="input-group-custom border-2 border-light">
+                                    <i class="bi bi-textarea-t text-primary ms-3"></i>
+                                    @Html.EditorFor(model => model.TENPHONG, new { htmlAttributes = new { @class = "modern-input", placeholder = "VD: Phòng máy tính số 01" } })
+                                </div>
+                                @Html.ValidationMessageFor(model => model.TENPHONG, "", new { @class = "text-danger smaller mt-2 d-block fw-bold" })
+                            </div>
+                            <div class="col-12">
+                                <div class="p-3 rounded-4 bg-light d-flex align-items-center justify-content-between border border-light shadow-xs">
+                                    <div class="d-flex align-items-center">
+                                        <div class="icon-box-small bg-white shadow-sm me-3 text-primary fs-5 d-flex align-items-center justify-content-center">
+                                            <i class="bi bi-database-fill-gear"></i>
+                                        </div>
+                                        <div>
+                                            <label class="fw-bold text-dark mb-0">Duy trì lưu trữ tên</label>
+                                            <p class="text-muted smaller mb-0">Cập nhật chế độ ghi nhớ định danh phòng</p>
+                                        </div>
+                                    </div>
+                                    <div class="form-check form-switch m-0">
+                                        @Html.CheckBox("DOULUUTEN", Model.DOULUUTEN ?? false, new { @class = "form-check-input custom-switch" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 mt-5 pt-4 border-top">
+                                <div class="d-flex justify-content-center gap-3">
+                                    <a href="@Url.Action("Index")" class="btn-flat btn-outline-flat">
+                                        <i class="bi bi-arrow-left me-2"></i>QUAY LẠI
+                                    </a>
+
+                                    <button type="submit" class="btn-flat btn-primary-flat shadow-blue">
+                                        <i class="bi bi-check-all me-2"></i>LƯU THAY ĐỔI
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+   
+    body {
+        background-color: #f4f7f9;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: #1e293b;
+    }
+
+    .fw-800 {
+        font-weight: 800;
+    }
+
+    .tracking-tight {
+        letter-spacing: -0.02em;
+    }
+
+    .rounded-5 {
+        border-radius: 2rem !important;
+    }
+
+    .shadow-premium {
+        box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    }
+
+    .bg-gradient-royal {
+        background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+    }
+
+    .header-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+        background-size: 20px 20px;
+    }
+
+    .modern-label {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        font-weight: 800;
+        color: #94a3b8;
+        margin-bottom: 10px;
+        display: block;
+        letter-spacing: 0.5px;
+    }
+
+    .input-group-custom {
+        display: flex;
+        align-items: center;
+        background: #fff;
+        border-radius: 1.25rem;
+        overflow: hidden;
+        transition: all 0.25s ease;
+        border: 2px solid #f1f5f9;
+    }
+
+        .input-group-custom:focus-within {
+            border-color: #3b82f6 !important;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1) !important;
+            transform: translateY(-2px);
+        }
+
+    .modern-input {
+        width: 100%;
+        border: none;
+        padding: 16px 15px;
+        background: transparent;
+        outline: none;
+        font-weight: 600;
+        color: #1e293b;
+        font-size: 1rem;
+    }
+
+    .bg-soft-light {
+        background: #f8fafc !important;
+    }
+
+    
+    .custom-switch {
+        width: 3.2rem !important;
+        height: 1.6rem !important;
+        cursor: pointer;
+    }
+
+    .icon-box-small {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+    }
+
+    
+    .btn-flat {
+        padding: 14px 40px;
+        border-radius: 50px;
+        font-weight: 800;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        cursor: pointer;
+        text-decoration: none;
+        font-size: 0.85rem;
+        border: none;
+        transition: background 0.2s;
+    }
+
+    .btn-primary-flat {
+        background-color: #1e40af;
+        color: white;
+    }
+
+        .btn-primary-flat:hover {
+            background-color: #1d4ed8;
+        }
+
+    .btn-outline-flat {
+        background-color: #fff;
+        color: #64748b;
+        border: 1.5px solid #e2e8f0;
+    }
+
+        .btn-outline-flat:hover {
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+    .shadow-blue {
+        box-shadow: 0 10px 20px -5px rgba(30, 64, 175, 0.3);
+    }
+
+    .animate-fade-in {
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>

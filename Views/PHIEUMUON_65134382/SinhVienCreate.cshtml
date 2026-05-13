@@ -1,0 +1,130 @@
+﻿@using QuanLyMuonTB_65134382.Models
+@model PHIEUMUON
+
+@{
+    ViewBag.Title = "Đăng ký mượn máy";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134382.cshtml";
+
+    var tb = ViewBag.ThietBiChiTiet as THIETBI;
+}
+
+<div class="container py-4">
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card shadow-sm border-0 rounded-4 h-100 bg-white p-4">
+                <h4 class="fw-bold text-primary mb-4 border-bottom pb-2">
+                    <i class="bi bi-info-circle-fill me-2"></i>THÔNG TIN CHI TIẾT
+                </h4>
+
+                <div class="text-center mb-4 bg-light rounded-4 p-3 border border-dashed">
+                    @if (tb != null && !string.IsNullOrEmpty(tb.HINHANH))
+                    {
+                        <img src="~/Images/@tb.HINHANH" class="img-fluid rounded-4 shadow-sm" style="max-height: 250px; object-fit: contain;">
+                    }
+                    else
+                    {
+                        <i class="bi bi-image text-muted fs-1"></i>
+                        <p class="text-muted small mt-2">Dữ liệu ảnh trống</p>
+                    }
+                </div>
+
+                <div class="device-specs mt-3">
+                    <div class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-muted small fw-bold text-uppercase">Dòng máy:</span>
+                        <span class="fw-bold text-dark">@tb.DONGTHIETBI.TENDONGTB</span>
+                    </div>
+                    <div class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-muted small fw-bold text-uppercase">Mã thiết bị:</span>
+                        <span class="fw-bold text-primary">@tb.MATB.Trim()</span>
+                    </div>
+                    <div class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-muted small fw-bold text-uppercase">Số Seri:</span>
+                        <span class="fw-bold text-dark">@tb.SERI</span>
+                    </div>
+                    <div class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-muted small fw-bold text-uppercase">Phòng:</span>
+                        <span class="badge bg-info bg-opacity-10 text-info px-3 fw-bold">@tb.PHONG.TENPHONG</span>
+                    </div>
+                    <div class="mt-4">
+                        <label class="text-muted small fw-bold d-block mb-1 text-uppercase">Cấu hình chi tiết:</label>
+                        <div class="p-3 bg-light rounded-3 small text-secondary border-start border-4 border-primary">
+                            @tb.DONGTHIETBI.MOTA
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card shadow-sm border-0 rounded-4 h-100 bg-white overflow-hidden">
+                <div class="card-header bg-primary text-white py-4 px-4 border-0">
+                    <h4 class="mb-0 fw-bold"><i class="bi bi-file-earmark-plus me-2"></i>ĐĂNG KÝ MƯỢN MÁY</h4>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    @using (Html.BeginForm("SinhVienCreate", "PHIEUMUON_65134382", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden" name="MATB" value="@tb.MATB.Trim()" />
+
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label class="small fw-bold text-primary mb-2">MÃ PHIẾU (TỰ ĐỘNG)</label>
+                                <div class="input-group border rounded-3 bg-light p-2 fw-bold font-monospace">
+                                    <i class="bi bi-hash me-2 text-muted"></i>@ViewBag.AutoMAPM
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="small fw-bold text-primary mb-2">NGÀY MƯỢN</label>
+                                <input type="date" name="NGAYMUON" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-dd")" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="small fw-bold text-primary mb-2">TRẠNG THÁI PHIẾU</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-warning text-white border-0"><i class="bi bi-clock-history"></i></span>
+                                    <input type="text" class="form-control bg-white fw-bold text-warning" value="Chờ duyệt" readonly />
+                                </div>
+                                <small class="text-muted italic"> Admin sẽ kiểm tra và duyệt yêu cầu của bạn.</small>
+                            </div>
+                            <div class="col-12">
+                                <label class="small fw-bold text-primary mb-2">LÝ DO SỬ DỤNG</label>
+                                @Html.TextArea("LYDOMUON", new { @class = "form-control bg-light", rows = "6", required = "required", placeholder = "Ví dụ: Thực hành lập trình Java..." })
+                            </div>
+                            <div class="col-12 mt-4 d-flex justify-content-end gap-3">
+                                <a href="@Url.Action("Index", "THIETBI_65134382")" class="btn btn-outline-secondary rounded-pill px-4 fw-bold shadow-sm">QUAY LẠI</a>
+                                <button type="submit" class="btn btn-primary rounded-pill px-5 fw-bold shadow border-0">
+                                    <i class="bi bi-send-check-fill me-2"></i>GỬI YÊU CẦU
+                                </button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .rounded-4 {
+        border-radius: 1rem !important;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #0061f2 0%, #004db5 100%);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 97, 242, 0.3);
+        }
+
+    .font-monospace {
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+    .border-dashed {
+        border-style: dashed !important;
+        border-width: 2px !important;
+    }
+</style>

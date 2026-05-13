@@ -1,0 +1,285 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - Quản lý thiết bị</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --sidebar-bg: #3e4d6c;
+            --header-bg: #add8e6;
+            --primary-blue: #0061f2;
+            --active-sub: #f8fafc;
+        }
+
+        body {
+            overflow-x: hidden;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        #sidebar-wrapper {
+            min-height: 100vh;
+            width: 280px;
+            background-color: var(--sidebar-bg);
+            transition: all 0.25s ease-out;
+            z-index: 1000;
+            flex-shrink: 0;
+        }
+
+        .sidebar-heading {
+            font-size: 1.1rem;
+            padding: 1.5rem 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .list-group-item {
+            background-color: transparent !important;
+            color: rgba(255,255,255,0.8) !important;
+            border: none !important;
+            padding: 12px 24px;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+            .list-group-item:hover {
+                background-color: rgba(255,255,255,0.1) !important;
+                color: #ffffff !important;
+                padding-left: 30px;
+            }
+
+            .list-group-item.active {
+                background-color: rgba(255,255,255,0.2) !important;
+                color: #ffffff !important;
+                border-left: 4px solid var(--header-bg) !important;
+            }
+
+        .sub-item {
+            font-size: 0.88rem;
+            padding-left: 3.5rem !important;
+            background-color: rgba(0,0,0,0.15) !important;
+        }
+
+            .sub-item.active {
+                background-color: var(--active-sub) !important;
+                color: var(--sidebar-bg) !important;
+                font-weight: 700;
+                border-radius: 50px 0 0 50px;
+            }
+
+        .arrow-icon {
+            font-size: 0.75rem;
+            transition: transform 0.3s;
+            margin-left: auto;
+        }
+
+        .collapsed .arrow-icon {
+            transform: rotate(-90deg);
+        }
+
+        .bg-header-custom {
+            background-color: var(--header-bg) !important;
+            border-bottom: 2px solid #99c2d1;
+        }
+
+        .user-name-link {
+            font-weight: 800;
+            color: var(--primary-blue);
+            text-decoration: none;
+            transition: 0.2s;
+            padding: 5px 12px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+            .user-name-link:hover {
+                background-color: rgba(0, 97, 242, 0.1);
+                color: #003d80;
+            }
+
+        #page-content-wrapper {
+            flex-grow: 1;
+            min-width: 0;
+        }
+
+        main {
+            min-height: calc(100vh - 150px);
+        }
+
+        .menu-icon {
+            width: 25px;
+            text-align: center;
+        }
+
+        .role-badge {
+            font-size: 0.65rem;
+            padding: 2px 8px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            font-weight: 800;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <div class="d-flex" id="wrapper">
+        <div id="sidebar-wrapper" class="shadow">
+            <div class="sidebar-heading fw-bold text-center">
+                <i class="bi bi-display me-2 text-info"></i>QUẢN LÝ THIẾT BỊ
+            </div>
+            <div class="list-group list-group-flush mt-2">
+                <a href="@Url.Action("Index", "Home")" class="list-group-item list-group-item-action">
+                    <i class="bi bi-speedometer2 me-3 text-info menu-icon"></i>Trang Chủ
+                </a>
+
+                @if (Session["UserRole"]?.ToString() == "1" || Session["UserRole"]?.ToString() == "2")
+                {
+                    <div class="menu-parent">
+                        <a class="list-group-item list-group-item-action collapsed" data-bs-toggle="collapse" href="#menuThietBi">
+                            <i class="bi bi-box-seam me-3 menu-icon text-warning"></i>
+                            <span>Kho Thiết Bị</span>
+                            <i class="bi bi-chevron-down arrow-icon"></i>
+                        </a>
+                        <div class="collapse" id="menuThietBi">
+                            <a href="@Url.Action("Index", "DONGTHIETBI_65134382")" class="list-group-item sub-item"><i class="bi bi-layers me-2"></i>Dòng thiết bị</a>
+                            <a href="@Url.Action("Index", "THIETBI_65134382")" class="list-group-item sub-item"><i class="bi bi-pc-display me-2"></i>Danh sách máy</a>
+                        </div>
+                    </div>
+
+                    <div class="menu-parent">
+                        <a class="list-group-item list-group-item-action collapsed" data-bs-toggle="collapse" href="#menuMuonSua">
+                            <i class="bi bi-arrow-left-right me-3 menu-icon text-success"></i>
+                            <span>Mượn & Sửa Chữa</span>
+                            <i class="bi bi-chevron-down arrow-icon"></i>
+                        </a>
+                        <div class="collapse" id="menuMuonSua">
+                            <a href="@Url.Action("Index", "PHIEUMUON_65134382")" class="list-group-item sub-item"><i class="bi bi-file-earmark-text me-2"></i>Phiếu mượn</a>
+                            <a href="@Url.Action("Index", "PHIEUSUA_65134382")" class="list-group-item sub-item"><i class="bi bi-tools me-2"></i>Phiếu sửa</a>
+                        </div>
+                    </div>
+                }
+
+                @if (Session["UserRole"]?.ToString() == "1")
+                {
+                    <div class="menu-parent">
+                        <a class="list-group-item list-group-item-action collapsed" data-bs-toggle="collapse" href="#menuSystem">
+                            <i class="bi bi-database-gear me-3 menu-icon text-danger"></i>
+                            <span>Hệ Thống Admin</span>
+                            <i class="bi bi-chevron-down arrow-icon"></i>
+                        </a>
+                        <div class="collapse" id="menuSystem">
+                            <a href="@Url.Action("Index", "NHANVIEN_65134382")" class="list-group-item sub-item"><i class="bi bi-person-badge me-2"></i>Nhân viên</a>
+                            <a href="@Url.Action("Index", "SINHVIEN_65134382")" class="list-group-item sub-item"><i class="bi bi-mortarboard me-2"></i>Sinh viên</a>
+                            <a href="@Url.Action("Index", "TAIKHOAN_65134382")" class="list-group-item sub-item"><i class="bi bi-person-circle me-2"></i>Tài khoản</a>
+                            <hr class="dropdown-divider bg-light mx-4 my-2 opacity-25">
+                            <a href="@Url.Action("Index", "PHONG_65134382")" class="list-group-item sub-item"><i class="bi bi-door-open me-2"></i>Quản lý Phòng</a>
+                            <a href="@Url.Action("Index", "KHOA_65134382")" class="list-group-item sub-item"><i class="bi bi-building me-2"></i>Quản lý Khoa</a>
+                            <a href="@Url.Action("Index", "NGANH_65134382")" class="list-group-item sub-item"><i class="bi bi-book me-2"></i>Quản lý Ngành</a>
+                        </div>
+                    </div>
+                }
+
+                @if (Session["UserRole"]?.ToString() == "3")
+                {
+                    <a href="@Url.Action("Index", "THIETBI_65134382")" class="list-group-item list-group-item-action">
+                        <i class="bi bi-search me-3 text-info menu-icon"></i>Tra cứu & Mượn máy
+                    </a>
+                    <a href="@Url.Action("SinhVienCreate", "PHIEUMUON_65134382")" class="list-group-item list-group-item-action">
+                        <i class="bi bi-file-earmark-plus me-3 text-success menu-icon"></i>Lập phiếu mượn mới
+                    </a>
+                    <a href="@Url.Action("ThongBao", "SINHVIEN_65134382")" class="list-group-item list-group-item-action">
+                        <i class="bi bi-bell-fill me-3 text-warning menu-icon"></i>Thông báo mượn trả
+                    </a>
+                    <a href="@Url.Action("LichSuMuon", "SINHVIEN_65134382")" class="list-group-item list-group-item-action">
+                        <i class="bi bi-clock-history me-3 text-info menu-icon"></i>Lịch sử của tôi
+                    </a>
+                }
+            </div>
+        </div>
+
+        <div id="page-content-wrapper">
+            <header class="bg-header-custom p-3 shadow-sm sticky-top">
+                <div class="container-fluid d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold text-uppercase">
+                        <i class="bi bi-cpu-fill me-2"></i>Hệ thống Quản lý
+                    </h5>
+
+                    <div class="d-flex align-items-center">
+                        <div class="me-3 pe-3 border-end d-none d-md-block text-end">
+                            <small class="text-muted d-block italic">
+                                @if (Session["UserRole"]?.ToString() == "1")
+                                {<span class="badge bg-danger role-badge">Quản trị viên</span> }
+                                else if (Session["UserRole"]?.ToString() == "2")
+                                { <span class="badge bg-primary role-badge">Nhân viên</span> }
+                                else
+                                { <span class="badge bg-success role-badge">Sinh viên</span>}
+                            </small>
+
+                            @if (Session["UserFullName"] != null)
+                            {
+                                string role = Session["UserRole"]?.ToString();
+                                if (role == "3") 
+                                {
+                                    <a href="@Url.Action("Details", "SINHVIEN_65134382", new { id = Session["MaSV"]?.ToString().Trim() })" class="user-name-link">
+                                        <i class="bi bi-person-circle me-1"></i>@Session["UserFullName"]
+                                    </a>
+                                }
+                                else if (role == "2") 
+                                {
+                                    <a href="@Url.Action("Details", "NHANVIEN_65134382", new { id = Session["MaNV"]?.ToString().Trim() })" class="user-name-link">
+                                        <i class="bi bi-person-badge me-1"></i>@Session["UserFullName"]
+                                    </a>
+                                }
+                                else 
+                                {
+                                    <a href="@Url.Action("Details", "TAIKHOAN_65134382", new { id = Session["UserAccount"]?.ToString().Trim() })" class="user-name-link">
+                                        <i class="bi bi-shield-lock me-1"></i>@Session["UserFullName"]
+                                    </a>
+                                }
+                            }
+                        </div>
+                        <a href="@Url.Action("Logout", "Account_65134382")" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-bold shadow-sm">
+                            <i class="bi bi-power me-1"></i>Đăng Xuất
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <main class="container-fluid py-4">
+                @RenderSection("naviheader", required: false)
+                @RenderBody()
+            </main>
+
+            <footer class="py-3 bg-white border-top text-center text-muted small">
+
+            </footer>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            var path = window.location.pathname;
+            $('.list-group-item').each(function () {
+                var href = $(this).attr('href');
+                if (path === href && href !== "/") {
+                    $(this).addClass('active');
+                    $(this).closest('.collapse').addClass('show');
+                }
+            });
+        });
+    </script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

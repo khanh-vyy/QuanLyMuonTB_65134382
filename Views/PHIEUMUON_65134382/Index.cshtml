@@ -1,0 +1,502 @@
+﻿@using PagedList.Mvc;
+@model PagedList.IPagedList<QuanLyMuonTB_65134382.Models.PHIEUMUON>
+
+@{
+    ViewBag.Title = "Quản lý Phiếu mượn";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134382.cshtml";
+    string userRole = Session["UserRole"]?.ToString();
+}
+
+<div class="container-fluid px-4 py-4 animate-fade-in">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb bg-white shadow-sm px-4 py-3 rounded-pill border-0">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")" class="text-decoration-none text-muted"><i class="bi bi-house-door-fill me-1"></i> Trang chủ</a></li>
+            <li class="breadcrumb-item active fw-bold text-primary" aria-current="page">Danh sách phiếu mượn</li>
+        </ol>
+    </nav>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show rounded-4 shadow-sm border-0 mb-4">
+            <i class="bi bi-check-circle-fill me-2"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="search-container mb-4">
+        @using (Html.BeginForm("Index", "PHIEUMUON_65134382", FormMethod.Get, new { @class = "row g-3 align-items-end bg-white p-4 rounded-5 shadow-premium border-0" }))
+        {
+            <div class="col-lg-3 col-md-6">
+                <label class="modern-label small mb-2 text-primary fw-bold">Mã phiếu / MSSV</label>
+                <div class="input-group-modern shadow-sm">
+                    <span class="input-icon"><i class="bi bi-search text-primary"></i></span>
+                    <input type="text" name="searchString" value="@ViewBag.CurrentSearch" class="modern-input-small" placeholder="Nhập từ khóa...">
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+                <label class="modern-label small mb-2 text-primary fw-bold">Trạng thái</label>
+                <select name="trangThai" class="modern-input-small form-select shadow-sm cursor-pointer">
+                    <option value="">-- Tất cả --</option>
+                    <option value="Chờ duyệt" @(ViewBag.CurrentTrangThai == "Chờ duyệt" ? "selected" : "")>Chờ duyệt</option>
+                    <option value="Đang mượn" @(ViewBag.CurrentTrangThai == "Đang mượn" ? "selected" : "")>Đang mượn</option>
+                    <option value="Đã trả" @(ViewBag.CurrentTrangThai == "Đã trả" ? "selected" : "")>Đã trả</option>
+                    <option value="Đã hủy" @(ViewBag.CurrentTrangThai == "Đã hủy" ? "selected" : "")>Đã hủy</option>
+                </select>
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+                <label class="modern-label small mb-2 text-primary fw-bold">Từ ngày mượn</label>
+                <input type="date" name="tuNgay" value="@ViewBag.TuNgay" class="modern-input-small shadow-sm">
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+                <label class="modern-label small mb-2 text-primary fw-bold">Đến ngày</label>
+                <input type="date" name="denNgay" value="@ViewBag.DenNgay" class="modern-input-small shadow-sm">
+            </div>
+
+            <div class="col-lg-3 col-md-12 d-flex gap-2">
+                <button type="submit" class="btn btn-primary w-100 rounded-pill py-2 fw-bold shadow-sm">
+                    <i class="bi bi-funnel-fill me-2"></i> LỌC DỮ LIỆU
+                </button>
+                <a href="@Url.Action("Index")" class="btn btn-light rounded-pill px-3 shadow-sm d-flex align-items-center" title="Làm mới">
+                    <i class="bi bi-arrow-counterclockwise text-secondary fs-5"></i>
+                </a>
+            </div>
+        }
+    </div>
+
+    <div class="card shadow-premium border-0 rounded-5 overflow-hidden bg-white mb-5">
+        <div class="card-header bg-white py-4 px-4 border-bottom border-light">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <h5 class="mb-0 fw-bold text-dark d-flex align-items-center">
+                        <span class="blue-decorator me-3 shadow-blue"></span>
+                        DANH SÁCH PHIẾU MƯỢN
+                    </h5>
+                    <small class="text-muted mt-1 d-block italic">Tổng cộng: <span class="fw-bold text-primary">@Model.TotalItemCount</span> bản ghi</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light text-uppercase">
+                        <tr>
+                            <th class="ps-4 py-4 modern-label" style="width: 120px">Mã phiếu</th>
+                            <th class="py-4 modern-label">Người mượn</th>
+                            <th class="py-4 modern-label">Ngày mượn</th>
+                            <th class="py-4 modern-label">Người duyệt</th>
+                            <th class="py-4 modern-label text-center">Trạng thái</th>
+                            <th class="py-4 modern-label text-center" style="width: 180px">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            string status = item.TRANGTHAI?.Trim();
+                            <tr id="row-@item.MAPM.Trim()">
+                                <td class="ps-4 fw-bold text-dark font-monospace fs-6">@item.MAPM.Trim()</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar-info-circle me-3 bg-blue-soft text-primary">
+                                            <i class="bi bi-person-fill"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold text-dark">@(item.SINHVIEN != null ? item.SINHVIEN.TENSV : "N/A")</div>
+                                            <div class="text-muted smaller fw-medium">MSSV: @item.MASV.Trim()</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="fw-bold text-primary fs-6 mb-1">
+                                        <i class="bi bi-calendar-check me-2"></i>
+                                        @(item.NGAYMUON.HasValue ? item.NGAYMUON.Value.ToString("dd/MM/yyyy") : "---")
+                                    </div>
+                                    <small class="text-muted smaller">Lập: @(item.NGAYLAP.HasValue ? item.NGAYLAP.Value.ToString("dd/MM/yyyy HH:mm") : "---")</small>
+                                </td>
+                                <td>
+                                    @if (item.MANV != null)
+                                    {
+                                        <span class="badge bg-info-soft text-info rounded-pill px-3 py-2 fw-bold border border-info-subtle shadow-xs">
+                                            <i class="bi bi-person-badge me-1"></i>
+                                            @(item.NHANVIEN != null ? item.NHANVIEN.TENNV : item.MANV.Trim())
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small italic opacity-75"><i class="bi bi-hourglass-split me-1"></i> Chờ duyệt...</span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    @{
+                                        string badgeClass = "bg-warning-soft text-warning";
+                                        if (status == "Đang mượn") { badgeClass = "bg-primary-soft text-primary"; }
+                                        else if (status == "Đã trả") { badgeClass = "bg-success-soft text-success"; }
+                                        else if (status == "Đã hủy") { badgeClass = "bg-danger-soft text-danger"; }
+                                    }
+                                    <span class="badge rounded-pill @badgeClass px-3 py-2 fw-bold border border-light">@status</span>
+                                </td>
+
+                                <td class="text-center pe-4">
+                                    <div class="d-flex justify-content-center gap-2">
+
+                                        <a href="@Url.Action("Details", new { id = item.MAPM.Trim() })"
+                                           class="btn-icon-equal btn-view shadow-sm"
+                                           title="Xem chi tiết">
+                                            <i class="bi bi-eye-fill"></i>
+                                        </a>
+
+                                        @if ((userRole == "1" || userRole == "2") && status != "Đã hủy")
+                                        {
+                                            <a href="@Url.Action("Edit", new { id = item.MAPM.Trim() })"
+                                               class="btn-icon-equal btn-edit shadow-sm"
+                                               title="Chỉnh sửa / Cập nhật trạng thái">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </a>
+                                        }
+                                        @if ((userRole == "1" || userRole == "2") && status == "Chờ duyệt")
+                                        {
+                                            <button onclick="quickApprove('@item.MAPM.Trim()')"
+                                                    class="btn-icon-equal btn-approve shadow-sm"
+                                                    title="Duyệt phiếu">
+                                                <i class="bi bi-check-lg"></i>
+                                            </button>
+                                        }
+
+                                        @if ((userRole == "1" || userRole == "2") && status != "Đã trả" && status != "Đã hủy")
+                                        {
+                                            <button onclick="openCancelModal('@item.MAPM.Trim()')"
+                                                    class="btn-icon-equal btn-cancel shadow-sm"
+                                                    title="Hủy phiếu">
+                                                <i class="bi bi-x-lg"></i>
+                                            </button>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        
+        <div class="card-footer bg-white py-5 border-top-0 d-flex flex-column align-items-center gap-4">
+            <div class="pagination-info text-muted small fw-bold text-uppercase letter-spacing-1">
+                Trang <span class="text-primary fs-5 px-1">@Model.PageNumber</span> / @Model.PageCount
+            </div>
+            <div class="pagination-container">
+                @Html.PagedListPager(Model, page => Url.Action("Index", new { page, searchString = ViewBag.CurrentSearch, trangThai = ViewBag.CurrentTrangThai, tuNgay = ViewBag.TuNgay, denNgay = ViewBag.DenNgay }), new PagedListRenderOptions { DisplayLinkToFirstPage = PagedListDisplayMode.Always, DisplayLinkToLastPage = PagedListDisplayMode.Always, UlElementClasses = new[] { "pagination", "pagination-custom", "shadow-sm" }, LiElementClasses = new[] { "page-item" } })
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        function openCancelModal(id) {
+            if (typeof $ === 'undefined') {
+                alert("Lỗi: jQuery chưa được tải. Vui lòng kiểm tra lại Layout.");
+                return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("GetThongTinPhieu", "PHIEUMUON_65134382")',
+                type: 'GET',
+                data: { id: id },
+                success: function (data) {
+                    Swal.fire({
+                        title: '<span class="text-danger fw-bold">Hủy Phiếu ' + id + '?</span>',
+                        html: `
+                            <div class="text-start bg-light p-3 rounded border mb-3 small">
+                                <p class="mb-1"><strong>Sinh viên:</strong> ${data.tenSV} (${data.mssv})</p>
+                                <p class="mb-1"><strong>Ngày mượn:</strong> ${data.ngayMuon}</p>
+                                <p class="mb-0"><strong>Trạng thái:</strong> <span class="badge bg-secondary">${data.trangThai}</span></p>
+                            </div>
+                            <label class="d-block text-start fw-bold mb-2">Lý do hủy:</label>
+                        `,
+                        input: 'textarea',
+                        inputPlaceholder: 'Nhập lý do hủy phiếu tại đây...',
+                        inputAttributes: {
+                            'style': 'height: 100px;' 
+                        },
+                        showCancelButton: true,
+                        confirmButtonColor: '#dc3545', 
+                        cancelButtonColor: '#6c757d', 
+                        confirmButtonText: 'Xác nhận Hủy',
+                        cancelButtonText: 'Đóng',
+                        showLoaderOnConfirm: true,
+                        preConfirm: (lyDo) => {
+                            if (!lyDo) {
+                                Swal.showValidationMessage('Bạn bắt buộc phải nhập lý do hủy!');
+                                return false;
+                            }
+                            return $.ajax({
+                                url: '@Url.Action("HuyPhieu", "PHIEUMUON_65134382")',
+                                type: 'POST',
+                                data: { id: id, lyDo: lyDo }
+                            }).then(response => {
+                                if (!response.success) {
+                                    throw new Error(response.message || "Lỗi server");
+                                }
+                                return response;
+                            }).catch(error => {
+                                Swal.showValidationMessage(`Không thể hủy: ${error}`);
+                            });
+                        },
+                        allowOutsideClick: () => !Swal.isLoading()
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            Swal.fire({
+                                title: 'Đã hủy!',
+                                text: result.value.message,
+                                icon: 'success',
+                                timer: 1500,
+                                showConfirmButton: false
+                            }).then(() => {
+                                location.reload(); 
+                            });
+                        }
+                    });
+                },
+                error: function () {
+                    Swal.fire('Lỗi', 'Không tìm thấy thông tin phiếu này!', 'error');
+                }
+            });
+        }
+
+        function quickApprove(id) {
+            Swal.fire({
+                title: 'Duyệt phiếu ' + id + '?',
+                text: "Phiếu sẽ chuyển sang trạng thái 'Đang mượn'.",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#16a34a', 
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Duyệt ngay',
+                cancelButtonText: 'Thoát'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: '@Url.Action("QuickApprove", "PHIEUMUON_65134382")',
+                        type: 'POST',
+                        data: { id: id },
+                        success: function (res) {
+                            if (res.success) {
+                                Swal.fire({
+                                    title: 'Thành công',
+                                    text: 'Đã duyệt phiếu mượn.',
+                                    icon: 'success',
+                                    timer: 1500,
+                                    showConfirmButton: false
+                                }).then(() => location.reload());
+                            } else {
+                                Swal.fire('Lỗi', res.message, 'error');
+                            }
+                        }
+                    });
+                }
+            });
+        }
+    </script>
+}
+
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    body {
+        background-color: #f8fafc;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: #1e293b;
+    }
+
+    .btn-icon-equal {
+        width: 36px; 
+        height: 36px; 
+        border-radius: 50%; 
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        transition: all 0.2s ease;
+        font-size: 1.1rem; 
+        cursor: pointer;
+        text-decoration: none !important;
+    }
+
+        .btn-icon-equal:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+    
+    .btn-view {
+        background-color: #f1f5f9;
+        color: #475569;
+    }
+
+        .btn-view:hover {
+            background-color: #e2e8f0;
+            color: #0f172a;
+        }
+
+   
+    .btn-approve {
+        background-color: #dcfce7;
+        color: #16a34a;
+    }
+
+        .btn-approve:hover {
+            background-color: #22c55e;
+            color: white;
+        }
+
+    
+    .btn-cancel {
+        background-color: #fee2e2;
+        color: #dc2626;
+    }
+
+        .btn-cancel:hover {
+            background-color: #ef4444;
+            color: white;
+        }
+
+    
+    .shadow-premium {
+        box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+    }
+
+    .rounded-5 {
+        border-radius: 1.25rem !important;
+    }
+
+    .blue-decorator {
+        width: 5px;
+        height: 20px;
+        background: #0061f2;
+        border-radius: 10px;
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    .modern-label {
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        font-weight: 800;
+        color: #94a3b8;
+        letter-spacing: 0.1rem;
+    }
+
+    .modern-input-small {
+        width: 100%;
+        padding: 10px 15px 10px 40px;
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .input-group-modern {
+        position: relative;
+    }
+
+    .input-icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 5;
+    }
+
+    .bg-info-soft {
+        background-color: #e0f2fe;
+        color: #0369a1;
+    }
+
+    .bg-blue-soft {
+        background-color: #e0ebff;
+        color: #0061f2;
+    }
+
+    .bg-success-soft {
+        background-color: #dcfce7;
+        color: #15803d;
+    }
+
+    .bg-warning-soft {
+        background-color: #fef9c3;
+        color: #a16207;
+    }
+
+    .bg-danger-soft {
+        background-color: #fef2f2;
+        color: #dc2626;
+    }
+
+    .bg-primary-soft {
+        background-color: #e0ebff;
+        color: #0061f2;
+    }
+
+    .avatar-info-circle {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+    }
+
+    .italic {
+        font-style: italic;
+    }
+
+    .pagination-custom {
+        border-radius: 50px;
+        background: #fff;
+        padding: 6px;
+        border: 1px solid #e2e8f0;
+        gap: 4px;
+    }
+
+        .pagination-custom .page-item a, .pagination-custom .page-item span {
+            border: none !important;
+            border-radius: 50% !important;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #64748b;
+        }
+
+        .pagination-custom .page-item.active span {
+            background: #0061f2 !important;
+            color: #fff !important;
+        }
+
+    .animate-fade-in {
+        animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>

@@ -1,0 +1,176 @@
+﻿@using PagedList.Mvc;
+@model PagedList.IPagedList<QuanLyMuonTB_65134382.Models.DONGTHIETBI>
+
+@{
+    ViewBag.Title = "Danh sách dòng thiết bị";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134382.cshtml";
+}
+
+<div class="container-fluid px-4 py-3">
+    <div class="card shadow-sm border-0 mb-4 rounded-3">
+        <div class="card-body p-3">
+            @using (Html.BeginForm("Index", "DONGTHIETBI_65134382", FormMethod.Get, new { @class = "row g-3 align-items-center" }))
+            {
+                <div class="col-lg-4 col-md-6">
+                    <div class="input-group border rounded-pill overflow-hidden bg-light shadow-sm">
+                        <span class="input-group-text bg-transparent border-0 ps-3">
+                            <i class="bi bi-search text-primary"></i>
+                        </span>
+                        <input type="text" name="searchString" class="form-control border-0 bg-transparent py-2"
+                               placeholder="Tìm tên hoặc mã dòng máy..." value="@Request.QueryString["searchString"]">
+                        <button class="btn btn-primary px-4 fw-bold" type="submit">Tìm</button>
+                    </div>
+                </div>
+
+                <div class="col-lg-8 col-md-6 text-lg-end">
+                    <a href="@Url.Action("Create")" class="btn btn-primary rounded-pill px-4 shadow fw-bold py-2 transition-all hover-lift">
+                        <i class="bi bi-plus-circle-fill me-2"></i>Thêm dòng thiết bị
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="card shadow border-0 rounded-4 overflow-hidden">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-primary bg-opacity-10 text-primary border-bottom">
+                        <tr>
+                            <th class="ps-4 py-3">Hình ảnh</th>
+                            <th>Mã dòng</th>
+                            <th>Tên dòng thiết bị</th>
+                            <th>Số lượng</th>
+                            <th>Mô tả</th>
+                            <th class="text-center pe-4">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr class="transition-all">
+                                <td class="ps-4">
+                                    <div class="p-1 border rounded bg-light d-inline-block shadow-sm">
+                                        @if (!string.IsNullOrEmpty(item.HINHANH))
+                                        {
+                                            <img src="~/Images/@item.HINHANH" class="rounded" style="width: 60px; height: 45px; object-fit: cover;" alt="Img" />
+                                        }
+                                        else
+                                        {
+                                            <img src="https://via.placeholder.com/60x45?text=No+Img" class="rounded" alt="No Img" />
+                                        }
+                                    </div>
+                                </td>
+                                <td><span class="badge bg-secondary bg-opacity-10 text-dark border px-2 py-1">@item.MADONGTB.Trim()</span></td>
+                                <td class="fw-bold text-dark">@item.TENDONGTB</td>
+                                <td>
+                                    <span class="fw-bold text-primary">@item.SOLUONG</span> thiết bị
+                                </td>
+                                <td>
+                                    <div class="text-muted smaller text-truncate" style="max-width: 200px;" title="@item.MOTA">
+                                        @item.MOTA
+                                    </div>
+                                </td>
+                                <td class="text-center pe-4">
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <a href="@Url.Action("Details", new { id = item.MADONGTB.Trim() })" class="btn btn-sm btn-outline-info rounded-circle shadow-sm transition-all" title="Chi tiết"><i class="bi bi-eye-fill"></i></a>
+
+                                        <a href="@Url.Action("Edit", new { id = item.MADONGTB.Trim() })" class="btn btn-sm btn-outline-primary rounded-circle shadow-sm transition-all" title="Sửa"><i class="bi bi-pencil-square"></i></a>
+
+                                        @if (Session["UserRole"]?.ToString() == "1")
+                                        {
+                                            <a href="@Url.Action("Delete", new { id = item.MADONGTB.Trim() })" class="btn btn-sm btn-outline-danger rounded-circle shadow-sm transition-all" title="Xóa"><i class="bi bi-trash3-fill"></i></a>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center py-4">
+        @Html.PagedListPager(Model, page => Url.Action("Index", new { page, searchString = Request.QueryString["searchString"] }),
+        new PagedListRenderOptions
+             {
+            UlElementClasses = new[] { "pagination", "pagination-custom" },
+            LiElementClasses = new[] { "page-item" },
+            DisplayLinkToLastPage = PagedListDisplayMode.Always,
+            MaximumPageNumbersToDisplay = 5
+        })
+    </div>
+</div>
+
+<style>
+   
+    .rounded-4 {
+        border-radius: 1.25rem !important;
+    }
+
+    .smaller {
+        font-size: 0.8rem;
+    }
+
+    .transition-all {
+        transition: all 0.3s ease;
+    }
+
+    .hover-lift:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+    }
+
+    /* FIX LỖI PHÂN TRANG GẠCH CHÂN */
+    .pagination-custom {
+        display: flex !important;
+        list-style: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: 1px solid #dee2e6 !important;
+        border-radius: 10px !important;
+        overflow: hidden !important;
+        background-color: #fff !important;
+    }
+
+        .pagination-custom .page-item {
+            border-right: 1px solid #dee2e6 !important;
+        }
+
+            .pagination-custom .page-item:last-child {
+                border-right: none !important;
+            }
+
+            .pagination-custom .page-item a, .pagination-custom .page-item span {
+                display: block !important;
+                padding: 10px 18px !important;
+                color: #495057 !important;
+                text-decoration: none !important;
+                border: none !important;
+                font-weight: 600 !important;
+            }
+
+            .pagination-custom .page-item.active a {
+                background-color: #0d6efd !important;
+                color: white !important;
+            }
+
+            .pagination-custom .page-item:not(.active) a:hover {
+                background-color: #f1f3f5 !important;
+                color: #0d6efd !important;
+            }
+
+    .btn-sm.rounded-circle {
+        width: 34px;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
+
+@if (TempData["Error"] != null)
+{
+    <script>alert("@TempData["Error"]");</script>
+}

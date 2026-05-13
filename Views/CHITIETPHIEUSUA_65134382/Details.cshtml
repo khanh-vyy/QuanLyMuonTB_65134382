@@ -1,0 +1,271 @@
+﻿@model QuanLyMuonTB_65134382.Models.CHITIETPHIEUSUA
+
+@{
+    ViewBag.Title = "Thông tin bảo trì thiết bị";
+    Layout = "~/Views/Shared/_LayoutAdmin_65134382.cshtml";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<div class="container-fluid px-4 py-4 animate-fade-in text-start">
+    <div class="mb-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2 custom-breadcrumb">
+                <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Trang chủ</a></li>
+                <li class="breadcrumb-item"><a href="@Url.Action("Index", "PHIEUSUA_65134382")">Phiếu sửa</a></li>
+                <li class="breadcrumb-item"><a href="@Url.Action("Index")">Chi tiết bảo trì</a></li>
+                <li class="breadcrumb-item active">Thông tin chi tiết</li>
+            </ol>
+        </nav>
+        <h2 class="fw-800 text-dark mb-0 tracking-tight">Hồ Sơ Sửa Chữa Thiết Bị</h2>
+    </div>
+
+    <div class="card shadow-premium border-0 rounded-4 overflow-hidden bg-white mx-auto" style="max-width: 1000px;">
+        <div class="card-header bg-primary py-4 px-5 border-0">
+            <div class="d-flex align-items-center">
+                <div class="bg-white d-inline-block p-2 rounded-circle shadow-sm me-3">
+                    <i class="bi bi-info-circle-fill text-primary fs-4"></i>
+                </div>
+                <div>
+                    <h5 class="text-white fw-800 mb-0 text-uppercase tracking-wider">Mã hồ sơ: #@Model.MAPS.Trim()</h5>
+                    <span class="badge bg-white text-primary fw-800 mt-1">@Model.PHIEUSUA.TRANGTHAI</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body p-5">
+            <div class="row g-5">
+                <div class="col-lg-4 text-center border-end-lg">
+                    <label class="modern-label mb-3 text-start d-block">Hình ảnh thiết bị</label>
+                    @{
+                        string hinh = string.IsNullOrEmpty(Model.THIETBI.HINHANH) ? "no_image.jpg" : Model.THIETBI.HINHANH;
+                    }
+                    <div class="img-container shadow-sm border rounded-4 overflow-hidden mb-3">
+                        <img src="~/Images/@hinh" class="img-fluid w-100 h-100 object-fit-cover" alt="Device image" style="min-height: 220px;" />
+                    </div>
+                    <div class="badge-outline-soft w-100 py-2">
+                        <i class="bi bi-qr-code-scan me-2 text-primary"></i>Mã TB: @Model.MATB.Trim()
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="row g-4">
+                        <div class="col-12">
+                            <label class="modern-label text-muted mb-1">Thiết bị đang bảo trì</label>
+                            <div class="fw-800 text-dark fs-4">@Model.THIETBI.MADONGTB</div>
+                            <div class="text-primary fw-700">@Model.THIETBI.MADONGTB</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="info-item-box shadow-xs">
+                                <label class="modern-label">Ngày nhận dự kiến</label>
+                                <div class="fw-700 text-dark mt-1">
+                                    <i class="bi bi-calendar-check-fill text-primary me-2"></i>
+                                    @(Model.NGAYNHANTHUANH.HasValue ? Model.NGAYNHANTHUANH.Value.ToString("dd/MM/yyyy") : "N/A")
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="info-item-box shadow-xs border-danger-soft">
+                                <label class="modern-label text-danger">Kinh phí sửa chữa</label>
+                                <div class="fw-800 text-danger fs-4 mt-1">
+                                    @(string.Format("{0:N0}", Model.CHIPHI ?? 0)) <small>₫</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="mota-display-box shadow-xs border-primary-soft">
+                                <label class="modern-label text-primary mb-2">Mô tả tình trạng & Nội dung hỏng hóc</label>
+                                <div class="text-muted italic bg-white p-3 rounded-3 border">
+                                    <i class="bi bi-quote text-primary opacity-25 fs-2 me-2"></i>
+                                    @Model.MOTA
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-center align-items-center gap-3 mt-5 pt-4 border-top">
+                <a href="@Url.Action("Index", new { maPhieu = Model.MAPS.Trim() })" class="btn btn-light-modern shadow-xs transition-all hover-lift">
+                    <i class="bi bi-arrow-left me-2"></i>QUAY LẠI DANH SÁCH
+                </a>
+
+                <a href="@Url.Action("Edit", new { maps = Model.MAPS.Trim(), matb = Model.MATB.Trim() })" class="btn btn-primary-modern shadow-blue transition-all hover-lift">
+                    <i class="bi bi-pencil-square me-2"></i>CHỈNH SỬA THÔNG TIN
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --primary-brand: #4f46e5;
+        --text-main: #1e293b;
+        --border-soft: #f1f5f9;
+    }
+
+    body {
+        background-color: #f8fafc;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: var(--text-main);
+    }
+
+    .fw-800 {
+        font-weight: 800;
+    }
+
+    .fw-700 {
+        font-weight: 700;
+    }
+
+    
+    .custom-breadcrumb {
+        background: transparent;
+        padding: 0;
+    }
+
+        .custom-breadcrumb .breadcrumb-item a {
+            text-decoration: none;
+            color: #94a3b8;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .custom-breadcrumb .breadcrumb-item.active {
+            color: var(--primary-brand);
+            font-weight: 800;
+            font-size: 0.85rem;
+        }
+
+        .custom-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+            content: "›";
+            color: #cbd5e0;
+            font-size: 1.2rem;
+            line-height: 0.8;
+            vertical-align: middle;
+        }
+
+    
+    .info-item-box {
+        background: #fcfdfe;
+        border: 1px solid #f1f5f9;
+        padding: 15px 20px;
+        border-radius: 14px;
+    }
+
+    .border-danger-soft {
+        border-left: 5px solid #ef4444;
+    }
+
+    .border-primary-soft {
+        border-top: 5px solid var(--primary-brand);
+    }
+
+    .mota-display-box {
+        background: #f8faff;
+        padding: 20px;
+        border-radius: 16px;
+        border: 1px solid #eef2ff;
+    }
+
+    .modern-label {
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        font-weight: 800;
+        letter-spacing: 1px;
+        color: #94a3b8;
+        display: block;
+    }
+
+    .badge-outline-soft {
+        background: #f8fafc;
+        color: #64748b;
+        border: 1px solid #e2e8f0;
+        font-weight: 700;
+        font-size: 0.8rem;
+        border-radius: 10px;
+    }
+
+    
+    .btn-primary-modern {
+        background: var(--primary-brand);
+        color: white;
+        border: none;
+        padding: 14px 35px;
+        border-radius: 50px;
+        font-weight: 800;
+        font-size: 0.9rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+    }
+
+        .btn-primary-modern:hover {
+            background: #4338ca;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+        }
+
+    .btn-light-modern {
+        background: #fff;
+        color: #64748b;
+        border: 1px solid #e2e8f0;
+        padding: 14px 35px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+    }
+
+        .btn-light-modern:hover {
+            background: #f8fafc;
+            color: var(--text-main);
+            transform: translateY(-3px);
+        }
+
+    .shadow-premium {
+        box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+    }
+
+    .shadow-xs {
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .shadow-blue {
+        box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+    }
+
+    .italic {
+        font-style: italic;
+    }
+
+    .animate-fade-in {
+        animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@media (min-width: 992px) {
+        .border-end-lg {
+            border-right: 1px solid #f1f5f9 !important;
+        }
+    }
+</style>
